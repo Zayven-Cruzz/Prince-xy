@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NGL Box</title>
+  <title>Boîte NGL</title>
   <style>
     body {
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: #0f172a;
       color: #f8fafc;
       display: flex;
@@ -22,7 +22,31 @@
       border-radius: 16px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .secret-link {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: none;
+    }
+    .secret-link:hover {
+      color: #f8fafc;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 6px;
+      margin-bottom: 14px;
     }
     input, textarea, button {
       width: 100%;
@@ -32,29 +56,22 @@
       border: 1px solid #334155;
       font-size: 15px;
       box-sizing: border-box;
+      font-family: inherit;
     }
     input, textarea {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
     }
     button {
       background: #ec4899;
-      color: #fff;
+      color: #ffffff;
       border: none;
       font-weight: 700;
       cursor: pointer;
       margin-top: 14px;
     }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .secret-link {
-      font-size: 13px;
-      color: #94a3b8;
-      text-decoration: none;
+    button:hover {
+      opacity: 0.92;
     }
     #status {
       margin-top: 12px;
@@ -66,16 +83,16 @@
 <body>
   <div class="card">
     <div class="top-bar">
-      <h2>Voye yon mesaj</h2>
-      <a class="secret-link" href="secret.html">Paj sekrè</a>
+      <h2>Envoyer un message</h2>
+      <a class="secret-link" href="secret.html">Page secrète</a>
     </div>
-    <p style="color:#cbd5e1; font-size:14px;">Mesaj ou ap rive dirèkteman san w pa wè imèl destinataire a.</p>
+    <p class="subtitle">Votre message sera envoyé directement sans que vous voyiez l'adresse e-mail du destinataire.</p>
 
     <form id="nglForm">
-      <input type="text" id="senderName" placeholder="Non w (ex: Anonim oswa ti non)" required />
-      <input type="email" id="senderEmail" placeholder="Imèl ou" required />
-      <textarea id="messageText" rows="4" placeholder="Ekri tèks ou isit la..." required></textarea>
-      <button type="submit">Voye mesaj la</button>
+      <input type="text" id="senderName" placeholder="Votre nom (ex. : Anonyme ou pseudo)" required />
+      <input type="email" id="senderEmail" placeholder="Votre adresse e-mail" required />
+      <textarea id="messageText" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+      <button type="submit">Envoyer le message</button>
     </form>
     <div id="status"></div>
   </div>
@@ -84,12 +101,13 @@
     const form = document.getElementById("nglForm");
     const statusEl = document.getElementById("status");
 
-    // Ranplase URL sa a ak endpoint Formspree / Web3Forms oswa API Vercel ou
+    // Remplacez cette URL par votre point de terminaison Formspree / Web3Forms ou votre API Vercel
     const ENDPOINT_URL = "https://formspree.io/f/YOUR_FORM_ID";
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusEl.textContent = "Ap voye...";
+      statusEl.style.color = "#cbd5e1";
+      statusEl.textContent = "Envoi en cours...";
 
       const payload = {
         name: document.getElementById("senderName").value.trim(),
@@ -108,18 +126,18 @@
         });
 
         if (res.ok) {
-          statusEl.textContent = "Mesaj la ale avèk siksè!";
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Message envoyé avec succès !";
           form.reset();
         } else {
           statusEl.style.color = "#f87171";
-          statusEl.textContent = "Gen yon pwoblèm ki rive. Eseye ankò.";
+          statusEl.textContent = "Une erreur s'est produite. Veuillez réessayer.";
         }
       } catch (err) {
         statusEl.style.color = "#f87171";
-        statusEl.textContent = "Erè rezo. Verifye koneksyon w.";
+        statusEl.textContent = "Erreur réseau. Vérifiez votre connexion.";
       }
     });
   </script>
 </body>
-                                                           </html>
-                                                           
+</html>
