@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>𝓑𝓵𝓸𝓬𝓴 𝓑𝓵𝓪𝓼𝓽 • 𝓙𝓮𝓾</title>
+  <title>𝓑𝓵𝓸𝓬𝓴 𝓑𝓵𝓪𝓼𝓽 • 𝓢𝓬𝓸𝓻𝓮 𝓘𝓷𝓯𝓲𝓷𝓲</title>
   <style>
     :root {
       --bg-1: #090d1f;
@@ -111,7 +111,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      min-height: 44px;
+      min-height: 42px;
     }
 
     .back-btn {
@@ -128,7 +128,7 @@
 
     .ad-top {
       flex: 1;
-      height: 44px;
+      height: 42px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px dashed rgba(255, 255, 255, 0.2);
       border-radius: 12px;
@@ -152,7 +152,7 @@
     }
 
     .brand-title {
-      font-size: clamp(18px, 5vw, 23px);
+      font-size: clamp(17px, 4.8vw, 22px);
       font-weight: bold;
       background: linear-gradient(90deg, var(--pink), var(--gold), var(--sky));
       -webkit-background-clip: text;
@@ -199,8 +199,8 @@
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       gap: 4px;
-      width: min(88vw, 46vh, 370px);
-      height: min(88vw, 46vh, 370px);
+      width: min(88vw, 44vh, 360px);
+      height: min(88vw, 44vh, 360px);
     }
 
     .cell {
@@ -228,38 +228,51 @@
       100% { transform: scale(0); opacity: 0; }
     }
 
+    /* Zòn pran blòk pi laj e pi konfòtab */
     .dock {
       width: 100%;
-      height: clamp(92px, 14vh, 114px);
+      height: clamp(112px, 17vh, 136px);
       display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.78);
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.82);
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px;
       touch-action: none;
     }
 
     .slot {
-      width: 31%;
+      flex: 1;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
       touch-action: none;
+      cursor: grab;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .slot:active {
+      background: rgba(255, 79, 216, 0.12);
+      border-color: rgba(255, 79, 216, 0.45);
     }
 
     .piece {
       display: grid;
       gap: 3px;
-      cursor: grab;
+      pointer-events: none;
       touch-action: none;
+      transition: transform 0.12s ease;
     }
 
     .p-cell {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 4px;
     }
 
@@ -282,7 +295,7 @@
 
     .ad-bottom {
       width: 100%;
-      height: 44px;
+      height: 42px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px dashed rgba(255, 255, 255, 0.2);
       border-radius: 12px;
@@ -299,7 +312,7 @@
       top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: bold;
       color: var(--gold);
       text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
@@ -307,66 +320,17 @@
       opacity: 0;
       z-index: 50;
       white-space: nowrap;
+      text-align: center;
     }
 
     .combo-badge.show {
-      animation: comboAnim 0.85s ease-out forwards;
+      animation: comboAnim 1.15s ease-out forwards;
     }
 
     @keyframes comboAnim {
       0% { opacity: 0; transform: translate(-50%, -15%) scale(0.75); }
-      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
       100% { opacity: 0; transform: translate(-50%, -115%) scale(1); }
-    }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 13, 31, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 20px;
-    }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 330px;
-      background: rgba(23, 18, 54, 0.96);
-      border: 1.5px solid var(--pink);
-      border-radius: 22px;
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .modal-card h2 {
-      font-size: 24px;
-      color: var(--pink);
-      margin-bottom: 8px;
-    }
-
-    .modal-card p {
-      font-size: 15px;
-      color: #e2e8f0;
-      margin-bottom: 18px;
-    }
-
-    .replay-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 16px;
-      font-weight: bold;
-      font-family: inherit;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pink), var(--sky));
-      cursor: pointer;
     }
   </style>
 </head>
@@ -387,7 +351,7 @@
     </div>
 
     <div class="hud">
-      <div class="brand-title">𝓑𝓵𝓸𝓬𝓴 𝓑𝓵𝓪𝓼𝓽</div>
+      <div class="brand-title">𝓑𝓵𝓸𝓬𝓴 𝓑𝓵𝓪𝓼𝓽 ∞</div>
       <div class="scores">
         <div class="score-item">
           <span>𝓢𝓬𝓸𝓻𝓮</span>
@@ -418,14 +382,6 @@
     </div>
   </div>
 
-  <div class="modal-bg" id="gameover-modal">
-    <div class="modal-card">
-      <h2>𝓟𝓪𝓻𝓽𝓲𝓮 𝓣𝓮𝓻𝓶𝓲𝓷é𝓮 !</h2>
-      <p>𝓣𝓸𝓷 𝓼𝓬𝓸𝓻𝓮 : <strong id="final-score" style="color:#ffd166;">0</strong> 𝓹𝓸𝓲𝓷𝓽𝓼.<br/>𝓟𝓮𝓾𝔁-𝓽𝓾 𝓫𝓪𝓽𝓽𝓻𝓮 𝓵𝓮 𝓻𝓮𝓬𝓸𝓻𝓭 ?</p>
-      <button class="replay-btn" onclick="resetGame()">𝓡𝓮𝓳𝓸𝓾𝓮𝓻</button>
-    </div>
-  </div>
-
   <script>
     const SIZE = 8;
     const GAP = 4;
@@ -450,8 +406,6 @@
     const boardEl = document.getElementById("board");
     const scoreEl = document.getElementById("score");
     const bestEl = document.getElementById("best");
-    const modalEl = document.getElementById("gameover-modal");
-    const finalScoreEl = document.getElementById("final-score");
     const comboEl = document.getElementById("combo");
     let cellNodes = [];
 
@@ -532,15 +486,19 @@
       const slots = document.querySelectorAll(".slot");
       slots.forEach((slot, idx) => {
         slot.innerHTML = "";
+        slot.onpointerdown = null;
         const item = pieces[idx];
         if (!item) return;
-        const node = buildPieceNode(item.shape, item.color, 17, 3);
-        node.addEventListener("pointerdown", (e) => beginDrag(e, idx));
+
+        const node = buildPieceNode(item.shape, item.color, 18, 3);
         slot.appendChild(node);
+
+        // Evènman sou tout slot la pou pran blòk la fasil
+        slot.onpointerdown = (e) => beginDrag(e, idx, node);
       });
     }
 
-    function beginDrag(e, idx) {
+    function beginDrag(e, idx, originNode) {
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
       e.preventDefault();
       const item = pieces[idx];
@@ -556,8 +514,7 @@
       ghost.classList.add("dragging");
       document.body.appendChild(ghost);
 
-      const originNode = document.querySelector(`.slot[data-slot="${idx}"] .piece`);
-      if (originNode) originNode.style.opacity = "0.2";
+      if (originNode) originNode.style.opacity = "0.18";
 
       drag = {
         idx,
@@ -600,11 +557,11 @@
       if (!drag) return;
 
       const { item, ghost, cellSize, pWidth, pHeight, boardRect, x, y } = drag;
-      const liftY = Math.max(46, pHeight * 0.75 + 24);
+      const liftY = Math.max(52, pHeight * 0.78 + 26);
       const left = x - pWidth / 2;
       const top = y - liftY;
 
-      ghost.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      ghost.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1.04)`;
 
       const col = Math.round((left - boardRect.left) / (cellSize + GAP));
       const row = Math.round((top - boardRect.top) / (cellSize + GAP));
@@ -654,11 +611,14 @@
 
         if (pieces.every((p) => p === null)) newBatch();
 
+        // Skò enfini: si pa gen plas ankò, netwaye tablo a epi kontinye !
         if (noMovesLeft()) {
           setTimeout(() => {
-            finalScoreEl.textContent = score;
-            modalEl.classList.add("open");
-          }, 300);
+            board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+            drawBoard();
+            newBatch();
+            showToast("♾️ 𝓝𝓸𝓾𝓿𝓮𝓪𝓾 𝓣𝓸𝓾𝓻 !");
+          }, 350);
         }
       } else if (originNode) {
         originNode.style.opacity = "1";
@@ -730,7 +690,7 @@
 
         const bonus = lines * 120 * lines;
         addPoints(bonus);
-        if (lines >= 2) triggerCombo(`✨ 𝓒𝓸𝓶𝓫𝓸 x${lines} ! +${bonus}`);
+        if (lines >= 2) showToast(`✨ 𝓒𝓸𝓶𝓫𝓸 x${lines} ! +${bonus}`);
 
         setTimeout(() => {
           for (let i = 0; i < cellNodes.length; i++) {
@@ -741,7 +701,7 @@
       }
     }
 
-    function triggerCombo(text) {
+    function showToast(text) {
       comboEl.textContent = text;
       comboEl.classList.remove("show");
       void comboEl.offsetWidth;
@@ -769,15 +729,6 @@
         }
       }
       return true;
-    }
-
-    function resetGame() {
-      board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
-      score = 0;
-      scoreEl.textContent = "0";
-      modalEl.classList.remove("open");
-      drawBoard();
-      newBatch();
     }
 
     createGrid();
