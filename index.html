@@ -3,96 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boîte NGL</title>
+  <title>𝕭𝖔î𝖙𝖊 𝕹𝕲𝕷</title>
   <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dark: #9c7614;
+      --alu-light: #e2e8f0;
+      --alu-mid: #94a3b8;
+      --alu-dark: #181d23;
+      --alu-card: rgba(24, 29, 35, 0.86);
+      --alu-input: rgba(15, 19, 24, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background-color: #0e1217;
+      color: var(--alu-light);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
       padding: 16px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Image d'arrière-plan + voile métallique or & aluminium */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(135deg, rgba(14, 18, 23, 0.86), rgba(28, 34, 43, 0.78), rgba(14, 18, 23, 0.90)),
+        url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -3;
+      transform: scale(1.03);
+    }
+
+    /* Éléments animés en arrière-plan */
+    .bg-animation {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.34;
+    }
+
+    .orb-gold {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--gold-bright), var(--gold-dark));
+      top: 8%;
+      left: 8%;
+      animation: floatGold 9s ease-in-out infinite alternate;
+    }
+
+    .orb-alu {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #f1f5f9, #64748b);
+      bottom: 8%;
+      right: 8%;
+      animation: floatAlu 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGold {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      100% {
+        transform: translate(45px, 35px) scale(1.12);
+      }
+    }
+
+    @keyframes floatAlu {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      100% {
+        transform: translate(-40px, -30px) scale(1.08);
+      }
+    }
+
     .card {
-      background: #1e293b;
+      background: var(--alu-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 24px;
-      border-radius: 16px;
+      border-radius: 18px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(241, 245, 249, 0.25);
+      position: relative;
+      z-index: 1;
     }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      gap: 10px;
     }
+
     h2 {
       margin: 0;
       font-size: 22px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--alu-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .secret-link {
       font-size: 13px;
-      color: #94a3b8;
+      color: var(--gold-bright);
       text-decoration: none;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
     }
+
     .secret-link:hover {
-      color: #f8fafc;
+      background: rgba(212, 175, 55, 0.2);
+      color: #ffffff;
     }
+
     .subtitle {
-      color: #cbd5e1;
+      color: var(--alu-mid);
       font-size: 14px;
       margin-top: 6px;
       margin-bottom: 14px;
+      line-height: 1.45;
     }
+
     input, textarea, button {
       width: 100%;
       margin-top: 10px;
       padding: 12px;
       border-radius: 10px;
-      border: 1px solid #334155;
       font-size: 15px;
-      box-sizing: border-box;
       font-family: inherit;
     }
+
     input, textarea {
-      background: #0f172a;
-      color: #ffffff;
+      background: var(--alu-input);
+      color: var(--alu-light);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
+    input::placeholder, textarea::placeholder {
+      color: #64748b;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
     button {
-      background: #ec4899;
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #11151a;
       border: none;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       cursor: pointer;
       margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
+
     button:hover {
-      opacity: 0.92;
+      opacity: 0.95;
+      transform: translateY(-1px);
     }
+
+    button:active {
+      transform: translateY(0);
+    }
+
     #status {
       margin-top: 12px;
       font-size: 14px;
-      color: #4ade80;
+      color: var(--gold-bright);
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
+  <div class="bg-image"></div>
+  <div class="bg-animation">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-alu"></div>
+  </div>
+
   <div class="card">
     <div class="top-bar">
-      <h2>Envoyer un message</h2>
-      <a class="secret-link" href="secret.html">Page secrète</a>
+      <h2>𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</h2>
+      <a class="secret-link" href="secret.html">𝕻𝖆𝖌𝖊 𝖘𝖊𝖈𝖗è𝖙𝖊</a>
     </div>
-    <p class="subtitle">Votre message sera envoyé directement sans que vous voyiez l'adresse e-mail du destinataire.</p>
+    <p class="subtitle">𝐕𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐬𝐞𝐫𝐚 𝐞𝐧𝐯𝐨𝐲é 𝐝𝐢𝐫𝐞𝐜𝐭𝐞𝐦𝐞𝐧𝐭 𝐬𝐚𝐧𝐬 𝐪𝐮𝐞 𝐯𝐨𝐮𝐬 𝐯𝐨𝐲𝐢𝐞𝐳 𝐥'𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥 𝐝𝐮 𝐝𝐞𝐬𝐭𝐢𝐧𝐚𝐭𝐚𝐢𝐫𝐞.</p>
 
     <form id="nglForm">
       <input type="text" id="senderName" placeholder="Votre nom (ex. : Anonyme ou pseudo)" required />
-      <input type="email" id="senderEmail" placeholder="Votre adresse e-mail" required />
       <textarea id="messageText" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
-      <button type="submit">Envoyer le message</button>
+      <button type="submit">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
     </form>
     <div id="status"></div>
   </div>
@@ -145,7 +283,7 @@
 
       const payload = {
         name: document.getElementById("senderName").value.trim(),
-        email: document.getElementById("senderEmail").value.trim(),
+        email: "Non renseigné",
         message: document.getElementById("messageText").value.trim(),
         date: new Date().toLocaleString("fr-FR")
       };
@@ -167,7 +305,7 @@
             console.warn("Erreur stockage JSON :", storageErr);
           }
 
-          statusEl.style.color = "#4ade80";
+          statusEl.style.color = "#f5d061";
           statusEl.textContent = "Message envoyé avec succès !";
           form.reset();
         } else {
