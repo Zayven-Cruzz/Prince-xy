@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐁𝐨î𝐭𝐞 𝐍𝐆𝐋 • 𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦</title>
+  <title>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐁𝐨î𝐭𝐞 𝐍𝐆𝐋 𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -21,7 +22,7 @@
       min-height: 100vh;
       margin: 0;
       padding: 16px;
-      overflow: hidden;
+      overflow-x: hidden;
       position: relative;
     }
 
@@ -34,10 +35,7 @@
     /* Arrière-plan Animated Funny */
     .funny-bg {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
@@ -62,33 +60,27 @@
     .floater:nth-child(8) { left: 80%; animation-duration: 11s; animation-delay: 7s;   font-size: 25px; }
 
     @keyframes floatUpWiggle {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
       15% { opacity: 0.55; }
       50% { transform: translateY(-50vh) rotate(22deg) scale(1.15); }
       75% { transform: translateY(-78vh) rotate(-18deg) scale(1.05); }
-      100% {
-        transform: translateY(-115vh) rotate(35deg) scale(0.9);
-        opacity: 0;
-      }
+      100% { transform: translateY(-115vh) rotate(35deg) scale(0.9); opacity: 0; }
     }
 
-    /* Kat Or & Aliminyòm */
+    /* Kat Metalik Aliminyòm & Or */
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(145deg, rgba(45, 53, 66, 0.9), rgba(18, 22, 30, 0.95));
+      background: linear-gradient(145deg, rgba(45, 53, 66, 0.92), rgba(18, 22, 30, 0.96));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      padding: 28px;
+      padding: 26px;
       border-radius: 22px;
       width: 100%;
-      max-width: 430px;
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.7),
+      max-width: 450px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
         inset 0 1px 1px rgba(255, 255, 255, 0.25),
         0 0 25px rgba(212, 175, 55, 0.15);
     }
@@ -99,7 +91,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 10px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.15);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.16);
       padding-bottom: 12px;
     }
 
@@ -113,40 +105,90 @@
     }
 
     .secret-link {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #fde047;
       text-decoration: none;
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 20px;
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(212, 175, 55, 0.45);
       white-space: nowrap;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .secret-link:hover {
       background: linear-gradient(135deg, #d4af37, #fef08a);
       color: #0f131a;
-      transform: scale(1.05);
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .tab-btn {
+      margin: 0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #141923;
+      color: #cbd5e1;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b4860b 0%, #facc15 55%, #d4af37 100%);
+      color: #0f131a;
+      border-color: #fef08a;
     }
 
     .subtitle {
       color: #cbd5e1;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
-      margin-top: 8px;
-      margin-bottom: 16px;
+      margin: 8px 0 14px;
     }
 
-    input, textarea, button {
+    .method-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .method-btn {
+      margin: 0;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #11161f;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .method-btn.active {
+      border-color: #facc15;
+      color: #fde047;
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    input, textarea, .primary-btn, .secondary-btn {
       width: 100%;
-      margin-top: 12px;
-      padding: 13px 15px;
+      margin-top: 11px;
+      padding: 12px 14px;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       box-sizing: border-box;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     input, textarea {
@@ -163,29 +205,75 @@
     input:focus, textarea:focus {
       outline: none;
       border-color: #d4af37;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35), inset 0 2px 5px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
     }
 
-    button {
+    .primary-btn {
       background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
       color: #0f131a;
       border: 1px solid #fef08a;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
-      margin-top: 16px;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+      margin-top: 14px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
     }
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.55);
-      filter: brightness(1.08);
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .secondary-btn {
+      background: rgba(148, 163, 184, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .link-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(250, 204, 21, 0.65);
+      word-break: break-all;
+      font-size: 13px;
+      color: #fde047;
+    }
+
+    .inbox-list {
+      margin-top: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 22, 31, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      font-size: 13px;
+    }
+
+    .msg-meta {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
     }
 
     #status {
-      margin-top: 14px;
-      font-size: 14.5px;
+      margin-top: 12px;
+      font-size: 13.5px;
       text-align: center;
       color: #fde047;
       min-height: 20px;
@@ -207,69 +295,241 @@
 
   <div class="card">
     <div class="top-bar">
-      <h2>𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</h2>
+      <h2>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐍𝐆𝐋</h2>
       <a class="secret-link" href="secret.html">𝐏𝐚𝐠𝐞 𝐬𝐞𝐜𝐫è𝐭𝐞</a>
     </div>
-    <p class="subtitle">𝐕𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐬𝐞𝐫𝐚 𝐞𝐧𝐯𝐨𝐲é 𝐝𝐢𝐫𝐞𝐜𝐭𝐞𝐦𝐞𝐧𝐭 𝐬𝐚𝐧𝐬 𝐪𝐮𝐞 𝐯𝐨𝐮𝐬 𝐯𝐨𝐲𝐢𝐞𝐳 𝐥'𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥 𝐝𝐮 𝐝𝐞𝐬𝐭𝐢𝐧𝐚𝐭𝐚𝐢𝐫𝐞.</p>
 
-    <form id="nglForm">
-      <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐀𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐩𝐬𝐞𝐮𝐝𝐨)" required />
-      <input type="email" id="senderEmail" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥" required />
-      <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
-      <button type="submit">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
-    </form>
+    <div class="tabs">
+      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+      <button type="button" id="tabSendBtn" class="tab-btn">𝐕𝐨𝐲𝐞𝐲𝐞 𝐌𝐞𝐬𝐚𝐣</button>
+    </div>
+
+    <!-- SEKSYON 1 : KREYASYON KONT PRINCE-XY & LYEN PÈSONÈL -->
+    <div id="accountSection">
+      <p class="subtitle">𝐊𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐨𝐮 𝐚𝐯𝐞𝐤 𝐧𝐨𝐧 𝐨𝐮, 𝐦𝐨𝐝𝐩𝐚𝐬 𝐨𝐮, 𝐞𝐩𝐢 𝐆𝐦𝐚𝐢𝐥 𝐨𝐮𝐛𝐲𝐞𝐧 𝐧𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧 𝐨𝐮.</p>
+
+      <div class="method-switch">
+        <button type="button" id="useEmailBtn" class="method-btn active">𝐆𝐦𝐚𝐢𝐥</button>
+        <button type="button" id="usePhoneBtn" class="method-btn">𝐍𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧</button>
+      </div>
+
+      <form id="registerForm">
+        <input type="text" id="princeName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
+        <input type="password" id="princePassword" placeholder="𝐌𝐨𝐝𝐩𝐚𝐬 𝐨𝐮" minlength="6" required />
+
+        <div id="emailFieldWrap">
+          <input type="email" id="princeEmail" placeholder="𝐀𝐝𝐫𝐞𝐬𝐬𝐞 𝐆𝐦𝐚𝐢𝐥 𝐨𝐮" required />
+        </div>
+
+        <div id="phoneFieldWrap" class="hidden">
+          <input type="tel" id="princePhone" placeholder="𝐍𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧 𝐨𝐮 (𝐞𝐱. : +𝟓𝟎𝟗𝟑𝐱𝐱𝐱𝐱𝐱𝐱𝐱)" />
+        </div>
+
+        <button type="submit" class="primary-btn" id="createAccountBtn">𝐊𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+      </form>
+
+      <!-- Lyen pèsonèl itilizatè a + bwat mesaj prive li -->
+      <div id="userDashboard" class="hidden">
+        <div class="link-box" id="personalLinkBox"></div>
+        <button type="button" id="copyLinkBtn" class="secondary-btn">𝐊𝐨𝐩𝐲𝐞 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐦𝐰𝐞𝐧</button>
+        <button type="button" id="refreshInboxBtn" class="secondary-btn">𝐂𝐡𝐚𝐣𝐞 𝐦𝐞𝐬𝐚𝐣 𝐩𝐫𝐢𝐯𝐞 𝐦𝐰𝐞𝐧</button>
+        <div id="privateInbox" class="inbox-list"></div>
+      </div>
+    </div>
+
+    <!-- SEKSYON 2 : VWAYE MESAJ SOU LYEN PRINCE-XY (ANONIM OSWA AVÈK NON) -->
+    <div id="sendSection" class="hidden">
+      <p class="subtitle">𝐕𝐨𝐲𝐞𝐲𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐛𝐚𝐲 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐥𝐚. 𝐎𝐮 𝐦è𝐭 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐨𝐮𝐛𝐲𝐞𝐧 𝐥è𝐬𝐞 𝐥 𝐯𝐢𝐝 𝐩𝐨𝐮 𝐥 𝐚𝐧𝐨𝐧𝐢𝐦.</p>
+
+      <form id="nglForm">
+        <input type="text" id="targetOwner" placeholder="𝐈𝐃 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚" required />
+        <input type="text" id="senderName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐨𝐩𝐬𝐲𝐨𝐧è𝐥 — 𝐥è𝐬𝐞 𝐯𝐢𝐝 𝐩𝐨𝐮 𝐀𝐧𝐨𝐧𝐢𝐦)" />
+        <input type="email" id="senderEmail" placeholder="𝐈𝐦è𝐥 𝐨𝐮 (𝐨𝐩𝐬𝐲𝐨𝐧è𝐥)" />
+        <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
+        <button type="submit" class="primary-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
+      </form>
+    </div>
+
     <div id="status"></div>
   </div>
 
   <script>
-    const form = document.getElementById("nglForm");
-    const statusEl = document.getElementById("status");
-
-    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
+    // ==========================================
+    // 1. KONFIGIRASYON SUPABASE & FORMSPREE
+    // ==========================================
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
-    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
-    const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/6b18d45e9ae09061bba1afc0";
-    const JSON_STORAGE_KEY = "$2a$10$k4dDx7azmHZ6n6pMbpQBDe2YP2R7Ge6VIezX32oNNTd2S/fu1Hj3.";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    async function saveToJsonStorage(entry) {
-      if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
+    let authMethod = "email";
+    let currentOwnerId = null;
 
-      const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
-        headers: {
-          "X-Master-Key": JSON_STORAGE_KEY
+    const statusEl = document.getElementById("status");
+    const tabAccountBtn = document.getElementById("tabAccountBtn");
+    const tabSendBtn = document.getElementById("tabSendBtn");
+    const accountSection = document.getElementById("accountSection");
+    const sendSection = document.getElementById("sendSection");
+
+    const useEmailBtn = document.getElementById("useEmailBtn");
+    const usePhoneBtn = document.getElementById("usePhoneBtn");
+    const emailFieldWrap = document.getElementById("emailFieldWrap");
+    const phoneFieldWrap = document.getElementById("phoneFieldWrap");
+    const princeEmailInput = document.getElementById("princeEmail");
+    const princePhoneInput = document.getElementById("princePhone");
+
+    const registerForm = document.getElementById("registerForm");
+    const userDashboard = document.getElementById("userDashboard");
+    const personalLinkBox = document.getElementById("personalLinkBox");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const refreshInboxBtn = document.getElementById("refreshInboxBtn");
+    const privateInbox = document.getElementById("privateInbox");
+
+    const nglForm = document.getElementById("nglForm");
+    const targetOwnerInput = document.getElementById("targetOwner");
+
+    function setStatus(msg, color = "#fde047") {
+      statusEl.style.color = color;
+      statusEl.textContent = msg;
+    }
+
+    function switchMainTab(mode) {
+      if (mode === "account") {
+        tabAccountBtn.classList.add("active");
+        tabSendBtn.classList.remove("active");
+        accountSection.classList.remove("hidden");
+        sendSection.classList.add("hidden");
+      }
+    }
+
+    tabAccountBtn.addEventListener("click", () => switchMainTab("account"));
+    tabSendBtn.addEventListener("click", () => switchMainTab("send"));
+
+    useEmailBtn.addEventListener("click", () => {
+      authMethod = "email";
+      useEmailBtn.classList.add("active");
+      usePhoneBtn.classList.remove("active");
+      emailFieldWrap.classList.remove("hidden");
+      phoneFieldWrap.classList.add("hidden");
+      princeEmailInput.required = true;
+      princePhoneInput.required = false;
+    });
+
+    usePhoneBtn.addEventListener("click", () => {
+      authMethod = "phone";
+      usePhoneBtn.classList.add("active");
+      useEmailBtn.classList.remove("active");
+      phoneFieldWrap.classList.remove("hidden");
+      emailFieldWrap.classList.add("hidden");
+      princePhoneInput.required = true;
+      princeEmailInput.required = false;
+    });
+
+    function buildPersonalLink(ownerId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?prince=${encodeURIComponent(ownerId)}`;
+    }
+
+    function showDashboard(ownerId, displayName) {
+      currentOwnerId = ownerId;
+      const link = buildPersonalLink(ownerId);
+      personalLinkBox.innerHTML = `<div><strong>${displayName}</strong></div><div>${link}</div>`;
+      userDashboard.classList.remove("hidden");
+      loadPrivateMessages(ownerId);
+    }
+
+    // Kreyasyon kont Prince-XY san kòd 4 chif
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("princeName").value.trim();
+      const password = document.getElementById("princePassword").value;
+      const email = princeEmailInput.value.trim();
+      const phone = princePhoneInput.value.trim();
+
+      setStatus("𝐊𝐫𝐞𝐲𝐚𝐬𝐲𝐨𝐧 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐚𝐧 𝐤𝐨𝐮...");
+
+      if (authMethod === "email") {
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { prince_name: name }
+          }
+        });
+
+        if (error) {
+          setStatus(`𝐄𝐫è : ${error.message}`, "#f87171");
+          return;
         }
-      });
 
-      let messages = [];
-      if (getRes.ok) {
-        const data = await getRes.json();
-        messages = Array.isArray(data.record)
-          ? data.record
-          : (Array.isArray(data.record?.messages) ? data.record.messages : []);
+        const ownerId = data.user?.id || btoa(unescape(encodeURIComponent(email))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 14);
+        setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐨𝐮 𝐚.");
+        showDashboard(ownerId, name);
+      } else {
+        const cleanId = "tel_" + phone.replace(/[^0-9]/g, "");
+        setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 𝐚𝐯è𝐤 𝐧𝐢𝐦𝐞𝐰𝐨 𝐚 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐨𝐮 𝐚.");
+        showDashboard(cleanId, `${name} (${phone})`);
+      }
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      if (!currentOwnerId) return;
+      await navigator.clipboard.writeText(buildPersonalLink(currentOwnerId));
+      setStatus("𝐋𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚 𝐤𝐨𝐩𝐲𝐞 !");
+    });
+
+    async function loadPrivateMessages(ownerId) {
+      if (!ownerId) return;
+      privateInbox.innerHTML = "";
+
+      const { data, error } = await sb
+        .from("prince_messages")
+        .select("*")
+        .eq("owner_id", ownerId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        privateInbox.innerHTML = `<div class="msg-item">𝐄𝐧𝐟ò𝐦𝐚𝐬𝐲𝐨𝐧 : 𝐊𝐨𝐧𝐟𝐢𝐠𝐢𝐫𝐞 𝐭𝐚𝐛 <code>prince_messages</code> 𝐚𝐤 𝐑𝐋𝐒 𝐬𝐨𝐮 𝐒𝐮𝐩𝐚𝐛𝐚𝐬𝐞.</div>`;
+        return;
       }
 
-      messages.push(entry);
+      if (!data || data.length === 0) {
+        privateInbox.innerHTML = `<div class="msg-item">𝐏𝐨𝐤ò 𝐠𝐞𝐧 𝐦𝐞𝐬𝐚𝐣 𝐩𝐨𝐮 𝐤𝐨𝐧𝐭 𝐬𝐚 𝐚.</div>`;
+        return;
+      }
 
-      await fetch(JSON_STORAGE_URL, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Master-Key": JSON_STORAGE_KEY
-        },
-        body: JSON.stringify(messages)
+      data.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "msg-item";
+        div.innerHTML = `
+          <div class="msg-meta">${m.sender_name || "𝐀𝐧𝐨𝐧𝐢𝐦"} • ${new Date(m.created_at).toLocaleString("fr-FR")}</div>
+          <div>${m.message}</div>
+        `;
+        privateInbox.appendChild(div);
       });
     }
 
-    form.addEventListener("submit", async (e) => {
+    refreshInboxBtn.addEventListener("click", () => {
+      if (currentOwnerId) loadPrivateMessages(currentOwnerId);
+    });
+
+    // Vwaye mesaj sou lyen an : voye kopi nan Gmail ou (Formspree) + sove pou mèt lyen an sèlman (Supabase)
+    nglForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusEl.style.color = "#e2e8f0";
-      statusEl.textContent = "𝐄𝐧𝐯𝐨𝐢 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
+      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚 𝐚𝐧 𝐤𝐨𝐮...", "#e2e8f0");
+
+      const ownerId = targetOwnerInput.value.trim();
+      const rawName = document.getElementById("senderName").value.trim();
+      const senderName = rawName ? rawName : "𝐀𝐧𝐨𝐧𝐢𝐦";
+      const senderEmail = document.getElementById("senderEmail").value.trim();
+      const messageText = document.getElementById("messageText").value.trim();
 
       const payload = {
-        name: document.getElementById("senderName").value.trim(),
-        email: document.getElementById("senderEmail").value.trim(),
-        message: document.getElementById("messageText").value.trim(),
+        owner_id: ownerId,
+        name: senderName,
+        email: senderEmail || "Non fourni",
+        message: messageText,
         date: new Date().toLocaleString("fr-FR")
       };
 
@@ -283,26 +543,35 @@
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          try {
-            await saveToJsonStorage(payload);
-          } catch (storageErr) {
-            console.warn("Erreur stockage JSON :", storageErr);
+        await sb.from("prince_messages").insert([
+          {
+            owner_id: ownerId,
+            sender_name: senderName,
+            sender_email: senderEmail || null,
+            message: messageText
           }
+        ]);
 
-          statusEl.style.color = "#fde047";
-          statusEl.textContent = "𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯𝐞𝐜 𝐬𝐮𝐜𝐜è𝐬 !";
-          form.reset();
+        if (res.ok) {
+          setStatus("𝐌𝐞𝐬𝐚𝐣 𝐥𝐚 𝐯𝐨𝐲𝐞 𝐚𝐯è𝐤 𝐬𝐮𝐤𝐬è !");
+          nglForm.reset();
+          if (ownerId) targetOwnerInput.value = ownerId;
         } else {
-          statusEl.style.color = "#f87171";
-          statusEl.textContent = "𝐔𝐧𝐞 𝐞𝐫𝐫𝐞𝐮𝐫 𝐬'𝐞𝐬𝐭 𝐩𝐫𝐨𝐝𝐮𝐢𝐭𝐞.";
+          setStatus("𝐄𝐫è 𝐩𝐚𝐧𝐝𝐚𝐧 𝐯𝐨𝐲𝐞 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚.", "#f87171");
         }
       } catch (err) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮.";
+        setStatus("𝐄𝐫è 𝐫𝐞𝐳𝐨. 𝐓𝐚𝐧𝐩𝐫𝐢 𝐞𝐬𝐞𝐲𝐞 𝐚𝐧𝐤ò.", "#f87171");
       }
     });
+
+    // Si yon moun ouvri lyen pèsonèl la (?prince=...)
+    const params = new URLSearchParams(window.location.search);
+    const princeParam = params.get("prince");
+    if (princeParam) {
+      targetOwnerInput.value = princeParam;
+      switchMainTab("send");
+    }
   </script>
-    <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
+  <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
 </html>
