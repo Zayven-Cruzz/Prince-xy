@@ -135,5 +135,626 @@
       flex: 1;
       height: 46px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.
-                              
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #cbd5e1;
+      overflow: hidden;
+    }
+
+    /* Header Tit & Skò */
+    .hud {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 79, 216, 0.35);
+      border-radius: 18px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: clamp(18px, 5vw, 23px);
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .scores {
+      display: flex;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .score-item span {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .score-item strong {
+      font-size: clamp(16px, 4.5vw, 20px);
+      color: var(--gold);
+    }
+
+    /* Tablo 8x8 ki adapte ak wotè ekran an */
+    .board-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .board-frame {
+      background: var(--board-bg);
+      backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    #board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      width: min(88vw, 46vh, 370px);
+      height: min(88vw, 46vh, 370px);
+    }
+
+    .cell {
+      background: var(--cell-empty);
+      border-radius: 6px;
+      transition: transform 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+    }
+
+    .cell.filled {
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4),
+                  inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .cell.preview {
+      opacity: 0.52;
+      transform: scale(0.94);
+    }
+
+    .cell.clear-anim {
+      animation: popOut 0.32s ease forwards;
+    }
+
+    @keyframes popOut {
+      0% { transform: scale(1.12); filter: brightness(1.7); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Zòn 3 blòk */
+    .dock {
+      width: 100%;
+      height: clamp(92px, 14vh, 115px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px;
+      touch-action: none;
+    }
+
+    .slot {
+      width: 31%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .piece {
+      display: grid;
+      gap: 3px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .p-cell {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+    }
+
+    .p-cell.on {
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45),
+                  inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .dragging {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      display: grid;
+      gap: 4px;
+      transform: translate(-50%, -125%);
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Pub anba */
+    .ad-bottom {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #cbd5e1;
+      overflow: hidden;
+    }
+
+    /* Combo toast */
+    .combo-badge {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--gold);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .combo-badge.show {
+      animation: comboAnim 0.9s ease-out forwards;
+    }
+
+    @keyframes comboAnim {
+      0% { opacity: 0; transform: translate(-50%, -15%) scale(0.75); }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(1); }
+    }
+
+    /* Modal Fin de Partie */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 31, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 330px;
+      background: rgba(23, 18, 54, 0.95);
+      border: 1.5px solid var(--pink);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h2 {
+      font-size: 24px;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .replay-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 79, 216, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fon Anime -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="game-screen">
+    <!-- Liy anwo -->
+    <div class="top-row">
+      <a href="index.html" class="back-btn">← 𝓐𝓬𝓬𝓾𝓮𝓾𝓲𝓵</a>
+      <div class="ad-top">
+        <!-- Kòd Adsterra Anwo -->
+        <span>𝓟𝓾𝓫 𝓐𝓭𝓼𝓽𝓮𝓻𝓻𝓪 • 𝓗𝓪𝓾𝓽</span>
+      </div>
+    </div>
+
+    <!-- Header Skò -->
+    <div class="hud">
+      <div class="brand-title">𝓑𝓵𝓸𝓬𝓴 𝓑𝓵𝓪𝓼𝓽</div>
+      <div class="scores">
+        <div class="score-item">
+          <span>𝓢𝓬𝓸𝓻𝓮</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-item">
+          <span>𝓡𝓮𝓬𝓸𝓻𝓭</span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tablo 8x8 -->
+    <div class="board-container">
+      <div class="board-frame">
+        <div id="board"></div>
+      </div>
+      <div id="combo" class="combo-badge">✨ 𝓒𝓸𝓶𝓫𝓸 ! ✨</div>
+    </div>
+
+    <!-- Zòn pyès yo -->
+    <div class="dock" id="dock">
+      <div class="slot" data-slot="0"></div>
+      <div class="slot" data-slot="1"></div>
+      <div class="slot" data-slot="2"></div>
+    </div>
+
+    <!-- Pub anba -->
+    <div class="ad-bottom">
+      <!-- Kòd Adsterra Anba -->
+      <span>𝓟𝓾𝓫 𝓐𝓭𝓼𝓽𝓮𝓻𝓻𝓪 • 𝓑𝓪𝓼</span>
+    </div>
+  </div>
+
+  <!-- Modal Fin de Partie -->
+  <div class="modal-bg" id="gameover-modal">
+    <div class="modal-card">
+      <h2>𝓟𝓪𝓻𝓽𝓲𝓮 𝓣𝓮𝓻𝓶𝓲𝓷é𝓮 !</h2>
+      <p>𝓣𝓸𝓷 𝓼𝓬𝓸𝓻𝓮 : <strong id="final-score" style="color:#ffd166;">0</strong> 𝓹𝓸𝓲𝓷𝓽𝓼.<br/>𝓟𝓮𝓾𝔁-𝓽𝓾 𝓫𝓪𝓽𝓽𝓻𝓮 𝓵𝓮 𝓻𝓮𝓬𝓸𝓻𝓭 ?</p>
+      <button class="replay-btn" onclick="resetGame()">𝓡𝓮𝓳𝓸𝓾𝓮𝓻</button>
+    </div>
+  </div>
+
+  <script>
+    const SIZE = 8;
+    const PALETTE = ["#ff4fd8", "#38bdf8", "#ffd166", "#34d399", "#c084fc", "#fb923c"];
+    const SHAPES = [
+      [[1]], [[1, 1]], [[1], [1]], [[1, 1, 1]], [[1], [1], [1]],
+      [[1, 1, 1, 1]], [[1], [1], [1], [1]], [[1, 1], [1, 1]],
+      [[1, 1, 1], [1, 1, 1], [1, 1, 1]],
+      [[1, 0], [1, 0], [1, 1]], [[0, 1], [0, 1], [1, 1]],
+      [[1, 1], [1, 0], [1, 0]], [[1, 1], [0, 1], [0, 1]],
+      [[1, 1, 1], [0, 1, 0]], [[0, 1, 0], [1, 1, 1]],
+      [[1, 1, 0], [0, 1, 1]], [[0, 1, 1], [1, 1, 0]]
+    ];
+
+    let board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+    let pieces = [null, null, null];
+    let score = 0;
+    let best = parseInt(localStorage.getItem("bb_fr_best") || "0", 10);
+    let dragState = null;
+
+    const boardEl = document.getElementById("board");
+    const scoreEl = document.getElementById("score");
+    const bestEl = document.getElementById("best");
+    const modalEl = document.getElementById("gameover-modal");
+    const finalScoreEl = document.getElementById("final-score");
+    const comboEl = document.getElementById("combo");
+
+    function createGrid() {
+      boardEl.innerHTML = "";
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        const div = document.createElement("div");
+        div.className = "cell";
+        boardEl.appendChild(div);
+      }
+      bestEl.textContent = best;
+    }
+
+    function drawBoard() {
+      const cells = boardEl.children;
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const cell = cells[r * SIZE + c];
+          const color = board[r][c];
+          cell.classList.remove("preview");
+          if (color) {
+            cell.style.background = color;
+            cell.classList.add("filled");
+          } else {
+            cell.style.background = "";
+            cell.classList.remove("filled");
+          }
+        }
+      }
+    }
+
+    function newBatch() {
+      for (let i = 0; i < 3; i++) {
+        pieces[i] = {
+          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+          color: PALETTE[Math.floor(Math.random() * PALETTE.length)]
+        };
+      }
+      drawDock();
+    }
+
+    function buildPieceNode(shape, color, size, gap) {
+      const el = document.createElement("div");
+      el.className = "piece";
+      el.style.gridTemplateColumns = `repeat(${shape[0].length}, ${size}px)`;
+      el.style.gap = `${gap}px`;
+
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[0].length; c++) {
+          const cell = document.createElement("div");
+          cell.className = "p-cell";
+          cell.style.width = `${size}px`;
+          cell.style.height = `${size}px`;
+          if (shape[r][c]) {
+            cell.classList.add("on");
+            cell.style.background = color;
+          }
+          el.appendChild(cell);
+        }
+      }
+      return el;
+    }
+
+    function drawDock() {
+      const slots = document.querySelectorAll(".slot");
+      slots.forEach((slot, idx) => {
+        slot.innerHTML = "";
+        const item = pieces[idx];
+        if (!item) return;
+        const node = buildPieceNode(item.shape, item.color, 17, 3);
+        node.addEventListener("pointerdown", (e) => beginDrag(e, idx));
+        slot.appendChild(node);
+      });
+    }
+
+    function beginDrag(e, idx) {
+      e.preventDefault();
+      const item = pieces[idx];
+      if (!item) return;
+
+      const bRect = boardEl.getBoundingClientRect();
+      const cellSize = (bRect.width - (SIZE - 1) * 4) / SIZE;
+
+      const ghost = buildPieceNode(item.shape, item.color, cellSize, 4);
+      ghost.classList.remove("piece");
+      ghost.classList.add("dragging");
+      document.body.appendChild(ghost);
+
+      const originNode = document.querySelector(`.slot[data-slot="${idx}"] .piece`);
+      if (originNode) originNode.style.opacity = "0.2";
+
+      dragState = { idx, item, ghost, originNode, cellSize, row: null, col: null };
+      moveDrag(e.clientX, e.clientY);
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    }
+
+    function onMove(e) {
+      if (!dragState) return;
+      moveDrag(e.clientX, e.clientY);
+    }
+
+    function moveDrag(x, y) {
+      const { ghost, item, cellSize } = dragState;
+      ghost.style.left = `${x}px`;
+      ghost.style.top = `${y}px`;
+
+      drawBoard();
+
+      const gRect = ghost.getBoundingClientRect();
+      const bRect = boardEl.getBoundingClientRect();
+      const col = Math.floor((gRect.left - bRect.left + cellSize * 0.45) / (cellSize + 4));
+      const row = Math.floor((gRect.top - bRect.top + cellSize * 0.45) / (cellSize + 4));
+
+      if (canFit(item.shape, row, col)) {
+        dragState.row = row;
+        dragState.col = col;
+        drawPreview(item.shape, item.color, row, col);
+      } else {
+        dragState.row = null;
+        dragState.col = null;
+      }
+    }
+
+    function drawPreview(shape, color, r0, c0) {
+      const cells = boardEl.children;
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[0].length; c++) {
+          if (shape[r][c]) {
+            const cell = cells[(r0 + r) * SIZE + (c0 + c)];
+            cell.style.background = color;
+            cell.classList.add("preview");
+          }
+        }
+      }
+    }
+
+    function onUp() {
+      if (!dragState) return;
+      const { idx, item, ghost, originNode, row, col } = dragState;
+      ghost.remove();
+
+      if (row !== null && col !== null) {
+        putShape(item, row, col);
+        pieces[idx] = null;
+        drawDock();
+        clearCompleted();
+
+        if (pieces.every((p) => p === null)) newBatch();
+
+        if (noMovesLeft()) {
+          setTimeout(() => {
+            finalScoreEl.textContent = score;
+            modalEl.classList.add("open");
+          }, 320);
+        }
+      } else if (originNode) {
+        originNode.style.opacity = "1";
+      }
+
+      drawBoard();
+      dragState = null;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    }
+
+    function canFit(shape, r0, c0) {
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[0].length; c++) {
+          if (shape[r][c]) {
+            const nr = r0 + r;
+            const nc = c0 + c;
+            if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) return false;
+            if (board[nr][nc] !== null) return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function putShape(item, r0, c0) {
+      let pts = 0;
+      for (let r = 0; r < item.shape.length; r++) {
+        for (let c = 0; c < item.shape[0].length; c++) {
+          if (item.shape[r][c]) {
+            board[r0 + r][c0 + c] = item.color;
+            pts += 10;
+          }
+        }
+      }
+      addPoints(pts);
+    }
+
+    function clearCompleted() {
+      const rows = [];
+      const cols = [];
+
+      for (let r = 0; r < SIZE; r++) {
+        if (board[r].every((v) => v !== null)) rows.push(r);
+      }
+      for (let c = 0; c < SIZE; c++) {
+        let full = true;
+        for (let r = 0; r < SIZE; r++) {
+          if (board[r][c] === null) { full = false; break; }
+        }
+        if (full) cols.push(c);
+      }
+
+      const lines = rows.length + cols.length;
+      if (lines > 0) {
+        const cells = boardEl.children;
+        rows.forEach((r) => {
+          for (let c = 0; c < SIZE; c++) {
+            board[r][c] = null;
+            cells[r * SIZE + c].classList.add("clear-anim");
+          }
+        });
+        cols.forEach((c) => {
+          for (let r = 0; r < SIZE; r++) {
+            board[r][c] = null;
+            cells[r * SIZE + c].classList.add("clear-anim");
+          }
+        });
+
+        const bonus = lines * 120 * lines;
+        addPoints(bonus);
+        if (lines >= 2) triggerCombo(`✨ 𝓒𝓸𝓶𝓫𝓸 x${lines} ! +${bonus}`);
+
+        setTimeout(() => {
+          Array.from(cells).forEach((el) => el.classList.remove("clear-anim"));
+          drawBoard();
+        }, 300);
+      }
+    }
+
+    function triggerCombo(text) {
+      comboEl.textContent = text;
+      comboEl.classList.remove("show");
+      void comboEl.offsetWidth;
+      comboEl.classList.add("show");
+    }
+
+    function addPoints(pts) {
+      score += pts;
+      scoreEl.textContent = score;
+      if (score > best) {
+        best = score;
+        bestEl.textContent = best;
+        localStorage.setItem("bb_fr_best", best);
+      }
+    }
+
+    function noMovesLeft() {
+      const left = pieces.filter((p) => p !== null);
+      if (!left.length) return false;
+      for (const p of left) {
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            if (canFit(p.shape, r, c)) return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function resetGame() {
+      board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+      score = 0;
+      scoreEl.textContent = "0";
+      modalEl.classList.remove("open");
+      drawBoard();
+      newBatch();
+    }
+
+    createGrid();
+    newBatch();
+  </script>
+</body>
+  </html>
+  
