@@ -6,30 +6,37 @@
   <title>𝐄𝐬𝐩𝐚𝐜𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐌𝐞𝐬 𝐌𝐞𝐬𝐬𝐚𝐠𝐞𝐬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    :root {
+      --gold-1: #fff3b0;
+      --gold-2: #eab308;
+      --gold-3: #b4860b;
+      --alu-1: #f1f5f9;
+      --alu-2: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(-45deg, #0b0e14, #1e2530, #2c2414, #121720);
-      background-size: 400% 400%;
-      animation: gradientBG 14s ease infinite;
-      color: #e2e8f0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(148, 163, 184, 0.18), transparent 45%),
+        linear-gradient(135deg, #0b0e14 0%, #1a202c 50%, #0f131b 100%);
+      color: var(--alu-1);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 16px;
+      padding: 18px;
       overflow-x: hidden;
       position: relative;
-    }
-
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     .funny-bg {
@@ -42,45 +49,51 @@
 
     .floater {
       position: absolute;
-      bottom: -80px;
+      bottom: -70px;
       font-size: 28px;
-      opacity: 0.45;
-      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
-      animation: floatUpWiggle linear infinite;
+      opacity: 0.42;
+      filter: drop-shadow(0 6px 12px rgba(234, 179, 8, 0.28));
+      animation: floatFunny linear infinite;
     }
 
-    .floater:nth-child(1) { left: 8%;  animation-duration: 11s; animation-delay: 0s;   font-size: 32px; }
-    .floater:nth-child(2) { left: 22%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
-    .floater:nth-child(3) { left: 38%; animation-duration: 12s; animation-delay: 4s;   font-size: 36px; }
-    .floater:nth-child(4) { left: 55%; animation-duration: 16s; animation-delay: 1s;   font-size: 26px; }
-    .floater:nth-child(5) { left: 72%; animation-duration: 10s; animation-delay: 3s;   font-size: 34px; }
-    .floater:nth-child(6) { left: 88%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
-    .floater:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
-    .floater:nth-child(8) { left: 80%; animation-duration: 11s; animation-delay: 7s;   font-size: 25px; }
+    .floater:nth-child(1) { left: 7%;  animation-duration: 12s; animation-delay: 0s;   font-size: 32px; }
+    .floater:nth-child(2) { left: 21%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
+    .floater:nth-child(3) { left: 36%; animation-duration: 13s; animation-delay: 4s;   font-size: 34px; }
+    .floater:nth-child(4) { left: 52%; animation-duration: 17s; animation-delay: 1s;   font-size: 26px; }
+    .floater:nth-child(5) { left: 68%; animation-duration: 11s; animation-delay: 3s;   font-size: 32px; }
+    .floater:nth-child(6) { left: 82%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
+    .floater:nth-child(7) { left: 14%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
+    .floater:nth-child(8) { left: 90%; animation-duration: 12s; animation-delay: 7s;   font-size: 25px; }
 
-    @keyframes floatUpWiggle {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
-      15% { opacity: 0.55; }
-      50% { transform: translateY(-50vh) rotate(22deg) scale(1.15); }
-      75% { transform: translateY(-78vh) rotate(-18deg) scale(1.05); }
-      100% { transform: translateY(-115vh) rotate(35deg) scale(0.9); opacity: 0; }
+    @keyframes floatFunny {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.52; }
+      50% { transform: translateY(-50vh) rotate(20deg) scale(1.12); }
+      75% { transform: translateY(-78vh) rotate(-16deg) scale(1.04); }
+      100% { transform: translateY(-115vh) rotate(32deg) scale(0.9); opacity: 0; }
     }
 
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(145deg, rgba(45, 53, 66, 0.92), rgba(18, 22, 30, 0.96));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: 26px;
-      border-radius: 22px;
       width: 100%;
-      max-width: 460px;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      max-width: 465px;
+      padding: 26px 24px;
+      border-radius: 24px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(155deg, rgba(44, 52, 66, 0.94), rgba(16, 20, 28, 0.98));
+      border: 1.5px solid rgba(234, 179, 8, 0.55);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px rgba(255, 255, 255, 0.25),
-        0 0 25px rgba(212, 175, 55, 0.15);
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        0 0 30px rgba(234, 179, 8, 0.14);
     }
 
     .top-bar {
@@ -88,39 +101,41 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.16);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     }
 
     h2 {
       margin: 0;
-      font-size: 19px;
-      background: linear-gradient(90deg, #f8fafc 0%, #fde047 50%, #d4af37 100%);
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 17px;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--alu-1) 0%, var(--gold-1) 50%, var(--gold-2) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .back-link {
-      font-size: 12.5px;
-      color: #fde047;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-1);
       text-decoration: none;
-      padding: 6px 11px;
-      border-radius: 20px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.45);
       white-space: nowrap;
     }
 
     .link-box {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 14px;
+      padding: 13px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px dashed rgba(250, 204, 21, 0.65);
+      background: rgba(13, 17, 25, 0.92);
+      border: 1px dashed rgba(234, 179, 8, 0.65);
       word-break: break-all;
       font-size: 13px;
-      color: #fde047;
+      color: var(--gold-1);
     }
 
     button {
@@ -128,22 +143,22 @@
       margin-top: 10px;
       padding: 11px 14px;
       border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .primary-btn {
-      background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
-      color: #0f131a;
-      border: 1px solid #fef08a;
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
+      color: #0f131b;
+      border: 1px solid var(--gold-1);
     }
 
     .secondary-btn {
       background: rgba(148, 163, 184, 0.14);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--alu-1);
+      border: 1px solid rgba(148, 163, 184, 0.38);
     }
 
     .inbox-list {
@@ -158,13 +173,13 @@
     .msg-item {
       padding: 12px;
       border-radius: 12px;
-      background: rgba(17, 22, 31, 0.95);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(16, 21, 30, 0.95);
+      border: 1px solid rgba(234, 179, 8, 0.28);
       font-size: 13.5px;
     }
 
     .msg-meta {
-      color: #fde047;
+      color: var(--gold-1);
       font-weight: 700;
       font-size: 12px;
       margin-bottom: 5px;
@@ -174,7 +189,7 @@
       margin-top: 10px;
       font-size: 13px;
       text-align: center;
-      color: #fde047;
+      color: var(--gold-1);
       min-height: 18px;
     }
   </style>
@@ -193,7 +208,7 @@
 
   <div class="card">
     <div class="top-bar">
-      <h2 id="welcomeTitle">𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</h2>
+      <h2 id="welcomeTitle">𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞</h2>
       <a class="back-link" href="index.html">𝐀𝐜𝐜𝐮𝐞𝐢𝐥</a>
     </div>
 
@@ -206,18 +221,9 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_2](start_span)[span_2](end_span)
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_1](start_span)[span_1](end_span)
     const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const params = new URLSearchParams(window.location.search);
-    const savedSession = (() => {
-      try { return JSON.parse(localStorage.getItem("prince_xy_session") || "null"); }
-      catch (_) { return null; }
-    })();
-
-    const ownerId = params.get("owner") || savedSession?.ownerId || "prince-xy-default";
-    const userName = params.get("name") || savedSession?.name || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘";
 
     const welcomeTitle = document.getElementById("welcomeTitle");
     const shareLinkBox = document.getElementById("shareLinkBox");
@@ -226,24 +232,53 @@
     const messagesList = document.getElementById("messagesList");
     const statusEl = document.getElementById("status");
 
-    welcomeTitle.textContent = `𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • ${userName}`;
+    let activeOwnerId = null;
+    let activeShareUrl = "";
 
-    const shareUrl = `${window.location.origin}${window.location.pathname.replace("newuser.html", "index.html")}?prince=${encodeURIComponent(ownerId)}`;
-    shareLinkBox.innerHTML = `<div><strong>𝐕𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 à 𝐩𝐚𝐫𝐭𝐚𝐠𝐞𝐫 :</strong></div><div>${shareUrl}</div>`;
+    function buildShareUrl(ownerId) {
+      return `${window.location.origin}${window.location.pathname.replace("newuser.html", "index.html")}?prince=${encodeURIComponent(ownerId)}`;
+    }
+
+    async function initUserSpace() {
+      const params = new URLSearchParams(window.location.search);
+      const savedSession = (() => {
+        try { return JSON.parse(localStorage.getItem("prince_xy_session") || "null"); }
+        catch (_) { return null; }
+      })();
+
+      const { data: authData } = await sb.auth.getUser();
+      const googleUser = authData?.user;
+
+      if (googleUser) {
+        activeOwnerId = googleUser.id;
+        const gName = googleUser.user_metadata?.full_name || googleUser.email || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘";
+        welcomeTitle.textContent = `𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • ${gName}`;
+      } else {
+        activeOwnerId = params.get("owner") || savedSession?.ownerId || "prince-xy-default";
+        const uName = params.get("name") || savedSession?.name || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘";
+        welcomeTitle.textContent = `𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • ${uName}`;
+      }
+
+      activeShareUrl = buildShareUrl(activeOwnerId);
+      shareLinkBox.innerHTML = `<div><strong>𝐕𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 à 𝐩𝐚𝐫𝐭𝐚𝐠𝐞𝐫 :</strong></div><div>${activeShareUrl}</div>`;
+      await loadMessages();
+    }
 
     copyShareLinkBtn.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(shareUrl);
+      if (!activeShareUrl) return;
+      await navigator.clipboard.writeText(activeShareUrl);
       statusEl.textContent = "𝐋𝐢𝐞𝐧 𝐜𝐨𝐩𝐢é 𝐝𝐚𝐧𝐬 𝐥𝐞 𝐩𝐫𝐞𝐬𝐬𝐞-𝐩𝐚𝐩𝐢𝐞𝐫𝐬 !";
     });
 
     async function loadMessages() {
+      if (!activeOwnerId) return;
       statusEl.textContent = "𝐂𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬...";
       messagesList.innerHTML = "";
 
       const { data, error } = await sb
         .from("prince_messages")
         .select("*")
-        .eq("owner_id", ownerId)
+        .eq("owner_id", activeOwnerId)
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -270,7 +305,7 @@
     }
 
     refreshBtn.addEventListener("click", loadMessages);
-    loadMessages();
+    initUserSpace();
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
