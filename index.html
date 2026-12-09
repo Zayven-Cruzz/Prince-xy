@@ -101,8 +101,42 @@
     const form = document.getElementById("nglForm");
     const statusEl = document.getElementById("status");
 
-    // Remplacez cette URL par votre point de terminaison Formspree / Web3Forms ou votre API Vercel
-    const ENDPOINT_URL = "https://formspree.io/f/YOUR_FORM_ID";
+    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
+    const EMAIL_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
+    const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/YOUR_BIN_ID";
+    const JSON_STORAGE_KEY = "YOUR_X_MASTER_OR_ACCESS_KEY";
+
+    async function saveToJsonStorage(entry) {
+      if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
+
+      // Lire les messages existants (JSONBin renvoie { record: [...] } si c'est un tableau)
+      const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
+        headers: {
+          "X-Master-Key": JSON_STORAGE_KEY
+        }
+      });
+
+      let messages = [];
+      if (getRes.ok) {
+        const data = await getRes.json();
+        messages = Array.isArray(data.record)
+          ? data.record
+          : (Array.isArray(data.record?.messages) ? data.record.messages : []);
+      }
+
+      messages.push(entry);
+
+      await fetch(JSON_STORAGE_URL, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": JSON_STORAGE_KEY
+        },
+        body: JSON.stringify(messages)
+      });
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -112,11 +146,12 @@
       const payload = {
         name: document.getElementById("senderName").value.trim(),
         email: document.getElementById("senderEmail").value.trim(),
-        message: document.getElementById("messageText").value.trim()
+        message: document.getElementById("messageText").value.trim(),
+        date: new Date().toLocaleString("fr-FR")
       };
 
       try {
-        const res = await fetch(ENDPOINT_URL, {
+        const res = await fetch(EMAIL_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -126,6 +161,12 @@
         });
 
         if (res.ok) {
+          try {
+            await saveToJsonStorage(payload);
+          } catch (storageErr) {
+            console.warn("Erreur stockage JSON :", storageErr);
+          }
+
           statusEl.style.color = "#4ade80";
           statusEl.textContent = "Message envoyé avec succès !";
           form.reset();
