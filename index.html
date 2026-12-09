@@ -6,30 +6,39 @@
   <title>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐁𝐨î𝐭𝐞 𝐍𝐆𝐋 𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    :root {
+      --gold-1: #fff3b0;
+      --gold-2: #eab308;
+      --gold-3: #b4860b;
+      --alu-1: #f1f5f9;
+      --alu-2: #94a3b8;
+      --alu-dark-1: #232a36;
+      --alu-dark-2: #12161f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(-45deg, #0b0e14, #1e2530, #2c2414, #121720);
-      background-size: 400% 400%;
-      animation: gradientBG 14s ease infinite;
-      color: #e2e8f0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(148, 163, 184, 0.18), transparent 45%),
+        linear-gradient(135deg, #0b0e14 0%, #1a202c 50%, #0f131b 100%);
+      color: var(--alu-1);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 16px;
+      padding: 18px;
       overflow-x: hidden;
       position: relative;
-    }
-
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     /* Arrière-plan Animated Funny */
@@ -43,46 +52,52 @@
 
     .floater {
       position: absolute;
-      bottom: -80px;
+      bottom: -70px;
       font-size: 28px;
-      opacity: 0.45;
-      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
-      animation: floatUpWiggle linear infinite;
+      opacity: 0.42;
+      filter: drop-shadow(0 6px 12px rgba(234, 179, 8, 0.28));
+      animation: floatFunny linear infinite;
     }
 
-    .floater:nth-child(1) { left: 8%;  animation-duration: 11s; animation-delay: 0s;   font-size: 32px; }
-    .floater:nth-child(2) { left: 22%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
-    .floater:nth-child(3) { left: 38%; animation-duration: 12s; animation-delay: 4s;   font-size: 36px; }
-    .floater:nth-child(4) { left: 55%; animation-duration: 16s; animation-delay: 1s;   font-size: 26px; }
-    .floater:nth-child(5) { left: 72%; animation-duration: 10s; animation-delay: 3s;   font-size: 34px; }
-    .floater:nth-child(6) { left: 88%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
-    .floater:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
-    .floater:nth-child(8) { left: 80%; animation-duration: 11s; animation-delay: 7s;   font-size: 25px; }
+    .floater:nth-child(1) { left: 7%;  animation-duration: 12s; animation-delay: 0s;   font-size: 32px; }
+    .floater:nth-child(2) { left: 21%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
+    .floater:nth-child(3) { left: 36%; animation-duration: 13s; animation-delay: 4s;   font-size: 34px; }
+    .floater:nth-child(4) { left: 52%; animation-duration: 17s; animation-delay: 1s;   font-size: 26px; }
+    .floater:nth-child(5) { left: 68%; animation-duration: 11s; animation-delay: 3s;   font-size: 32px; }
+    .floater:nth-child(6) { left: 82%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
+    .floater:nth-child(7) { left: 14%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
+    .floater:nth-child(8) { left: 90%; animation-duration: 12s; animation-delay: 7s;   font-size: 25px; }
 
-    @keyframes floatUpWiggle {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
-      15% { opacity: 0.55; }
-      50% { transform: translateY(-50vh) rotate(22deg) scale(1.15); }
-      75% { transform: translateY(-78vh) rotate(-18deg) scale(1.05); }
-      100% { transform: translateY(-115vh) rotate(35deg) scale(0.9); opacity: 0; }
+    @keyframes floatFunny {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.52; }
+      50% { transform: translateY(-50vh) rotate(20deg) scale(1.12); }
+      75% { transform: translateY(-78vh) rotate(-16deg) scale(1.04); }
+      100% { transform: translateY(-115vh) rotate(32deg) scale(0.9); opacity: 0; }
     }
 
-    /* Kat Metalik Aliminyòm & Or */
+    /* Kat Metalik Aliminyòm Brossé & Bordure Or */
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(145deg, rgba(45, 53, 66, 0.92), rgba(18, 22, 30, 0.96));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: 26px;
-      border-radius: 22px;
       width: 100%;
-      max-width: 450px;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      max-width: 455px;
+      padding: 26px 24px;
+      border-radius: 24px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(155deg, rgba(44, 52, 66, 0.94), rgba(16, 20, 28, 0.98));
+      border: 1.5px solid rgba(234, 179, 8, 0.55);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px rgba(255, 255, 255, 0.25),
-        0 0 25px rgba(212, 175, 55, 0.15);
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        0 0 30px rgba(234, 179, 8, 0.14);
     }
 
     .top-bar {
@@ -90,109 +105,110 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.16);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     }
 
     h2 {
       margin: 0;
-      font-size: 20px;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #f8fafc 0%, #fde047 50%, #d4af37 100%);
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, var(--alu-1) 0%, var(--gold-1) 48%, var(--gold-2) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .secret-link {
-      font-size: 12.5px;
-      color: #fde047;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-1);
       text-decoration: none;
-      padding: 6px 11px;
-      border-radius: 20px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.16), rgba(234, 179, 8, 0.16));
+      border: 1px solid rgba(234, 179, 8, 0.45);
       white-space: nowrap;
       transition: all 0.25s ease;
     }
 
     .secret-link:hover {
-      background: linear-gradient(135deg, #d4af37, #fef08a);
-      color: #0f131a;
-      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-1));
+      color: #0f131b;
     }
 
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 14px 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 16px 0 14px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(11, 14, 20, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
     .tab-btn {
-      margin: 0;
-      padding: 10px;
+      padding: 9px 6px;
       border-radius: 10px;
-      font-size: 13px;
+      border: none;
+      background: transparent;
+      color: var(--alu-2);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: #141923;
-      color: #cbd5e1;
       transition: all 0.25s ease;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #b4860b 0%, #facc15 55%, #d4af37 100%);
-      color: #0f131a;
-      border-color: #fef08a;
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 55%, var(--gold-1) 100%);
+      color: #0f131b;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.32);
     }
 
     .subtitle {
+      margin: 6px 0 14px;
+      font-size: 13px;
+      line-height: 1.55;
       color: #cbd5e1;
-      font-size: 13.5px;
-      line-height: 1.5;
-      margin: 8px 0 14px;
-    }
-
-    input, textarea, .primary-btn {
-      width: 100%;
-      margin-top: 11px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: all 0.25s ease;
     }
 
     input, textarea {
-      background: linear-gradient(180deg, #11161f 0%, #19202c 100%);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: linear-gradient(180deg, #10151e 0%, #181f2c 100%);
+      color: var(--alu-1);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     input::placeholder, textarea::placeholder {
-      color: #94a3b8;
+      color: #8b9bb4;
     }
 
     input:focus, textarea:focus {
       outline: none;
-      border-color: #d4af37;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18), inset 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
-    .password-wrapper {
+    .password-wrap {
       position: relative;
       display: flex;
       align-items: center;
-      margin-top: 11px;
+      margin-top: 10px;
     }
 
-    .password-wrapper input {
+    .password-wrap input {
       margin-top: 0;
-      padding-right: 46px;
+      padding-right: 44px;
     }
 
     .eye-btn {
@@ -200,27 +216,74 @@
       right: 10px;
       background: transparent;
       border: none;
-      color: #fde047;
-      font-size: 18px;
+      color: var(--gold-1);
+      font-size: 17px;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 4px;
       line-height: 1;
     }
 
     .primary-btn {
-      background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
-      color: #0f131a;
-      border: 1px solid #fef08a;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
+      width: 100%;
       margin-top: 14px;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-1);
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
+      color: #0f131b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.3);
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .primary-btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      color: var(--alu-2);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(226, 232, 240, 0.45);
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
     }
 
     .hidden {
@@ -229,9 +292,10 @@
 
     #status {
       margin-top: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 600;
       text-align: center;
-      color: #fde047;
+      color: var(--gold-1);
       min-height: 20px;
     }
   </style>
@@ -250,36 +314,65 @@
 
   <div class="card">
     <div class="top-bar">
-      <h2>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐍𝐆𝐋</h2>
+      <h2>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</h2>
       <a class="secret-link" href="secret.html">𝐏𝐚𝐠𝐞 𝐬𝐞𝐜𝐫è𝐭𝐞</a>
     </div>
 
     <div class="tabs">
-      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐂𝐫é𝐞𝐫 𝐮𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
-      <button type="button" id="tabSendBtn" class="tab-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
+      <button type="button" id="tabSignupBtn" class="tab-btn active">𝐂𝐫é𝐞𝐫 𝐜𝐨𝐦𝐩𝐭𝐞</button>
+      <button type="button" id="tabLoginBtn" class="tab-btn">𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫</button>
+      <button type="button" id="tabSendBtn" class="tab-btn">𝐌𝐞𝐬𝐬𝐚𝐠𝐞</button>
     </div>
 
-    <!-- SECTION 1 : CRÉATION DE COMPTE PRINCE-XY -->
-    <div id="accountSection">
-      <p class="subtitle">𝐄𝐧𝐭𝐫𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐞𝐭 𝐯𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞 𝐩𝐨𝐮𝐫 𝐜𝐫é𝐞𝐫 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐞𝐭 𝐚𝐜𝐜é𝐝𝐞𝐫 à 𝐯𝐨𝐭𝐫𝐞 𝐞𝐬𝐩𝐚𝐜𝐞 𝐩𝐫𝐢𝐯é.</p>
+    <!-- 1. CRÉATION DE COMPTE -->
+    <div id="signupSection">
+      <p class="subtitle">𝐂𝐫é𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐞𝐭 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞, 𝐨𝐮 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐳-𝐯𝐨𝐮𝐬 𝐯𝐢𝐚 𝐆𝐨𝐨𝐠𝐥𝐞.</p>
 
       <form id="registerForm">
-        <input type="text" id="princeName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
-        <div class="password-wrapper">
-          <input type="password" id="princePassword" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" minlength="4" required />
-          <button type="button" class="eye-btn" id="togglePasswordBtn" aria-label="Afficher ou masquer le mot de passe">👁️</button>
+        <input type="text" id="signupName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
+        <div class="password-wrap">
+          <input type="password" id="signupPassword" placeholder="𝐂𝐡𝐨𝐢𝐬𝐢𝐫 𝐮𝐧 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" minlength="4" required />
+          <button type="button" class="eye-btn" id="toggleSignupEye" aria-label="Afficher ou masquer le mot de passe">👁️</button>
         </div>
-        <button type="submit" class="primary-btn" id="createAccountBtn">𝐂𝐫é𝐞𝐫 𝐥𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+        <button type="submit" class="primary-btn">𝐂𝐫é𝐞𝐫 𝐦𝐨𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
       </form>
+
+      <div class="divider">𝐨𝐮</div>
+
+      <button type="button" class="google-btn" id="googleAuthBtnSignup">
+        <span>G</span>
+        <span>𝐂𝐨𝐧𝐭𝐢𝐧𝐮𝐞𝐫 𝐚𝐯𝐞𝐜 𝐆𝐨𝐨𝐠𝐥𝐞</span>
+      </button>
     </div>
 
-    <!-- SECTION 2 : ENVOI DE MESSAGE ANONYME OU AVEC NOM -->
+    <!-- 2. CONNEXION COMPTE EXISTANT -->
+    <div id="loginSection" class="hidden">
+      <p class="subtitle">𝐕𝐨𝐮𝐬 𝐚𝐯𝐞𝐳 𝐝é𝐣à 𝐮𝐧 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 ? 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐳-𝐯𝐨𝐮𝐬 𝐩𝐨𝐮𝐫 𝐫𝐞𝐭𝐫𝐨𝐮𝐯𝐞𝐫 𝐯𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 𝐞𝐭 𝐯𝐨𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬.</p>
+
+      <form id="loginForm">
+        <input type="text" id="loginName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐝𝐞 𝐜𝐨𝐦𝐩𝐭𝐞" required />
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" minlength="4" required />
+          <button type="button" class="eye-btn" id="toggleLoginEye" aria-label="Afficher ou masquer le mot de passe">👁️</button>
+        </div>
+        <button type="submit" class="primary-btn">𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫 à 𝐦𝐨𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
+      </form>
+
+      <div class="divider">𝐨𝐮</div>
+
+      <button type="button" class="google-btn" id="googleAuthBtnLogin">
+        <span>G</span>
+        <span>𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫 𝐚𝐯𝐞𝐜 𝐆𝐨𝐨𝐠𝐥𝐞</span>
+      </button>
+    </div>
+
+    <!-- 3. ENVOI DE MESSAGE ANONYME OU AVEC NOM -->
     <div id="sendSection" class="hidden">
-      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐚𝐣𝐨𝐮𝐭𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐚𝐯𝐚𝐧𝐭 𝐝'𝐞𝐧𝐯𝐨𝐲𝐞𝐫.</p>
+      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐦𝐞𝐭𝐭𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐚𝐯𝐚𝐧𝐭 𝐝'𝐞𝐧𝐯𝐨𝐲𝐞𝐫.</p>
 
       <form id="nglForm">
         <input type="hidden" id="targetOwner" value="prince-xy-default" />
-        <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐨𝐩𝐭𝐢𝐨𝐧𝐧𝐞𝐥 — 𝐥𝐚𝐢𝐬𝐬𝐞𝐳 𝐯𝐢𝐝𝐞 𝐩𝐨𝐮𝐫 𝐀𝐧𝐨𝐧𝐲𝐦𝐞)" />
+        <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐥𝐚𝐢𝐬𝐬𝐞𝐳 𝐯𝐢𝐝𝐞 𝐩𝐨𝐮𝐫 𝐀𝐧𝐨𝐧𝐲𝐦𝐞)" />
         <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
         <button type="submit" class="primary-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
       </form>
@@ -289,81 +382,128 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_1](start_span)[span_1](end_span)
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_0](start_span)[span_0](end_span)
     const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const statusEl = document.getElementById("status");
-    const tabAccountBtn = document.getElementById("tabAccountBtn");
+    const tabSignupBtn = document.getElementById("tabSignupBtn");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
     const tabSendBtn = document.getElementById("tabSendBtn");
-    const accountSection = document.getElementById("accountSection");
+
+    const signupSection = document.getElementById("signupSection");
+    const loginSection = document.getElementById("loginSection");
     const sendSection = document.getElementById("sendSection");
     const sendSubtitle = document.getElementById("sendSubtitle");
 
     const registerForm = document.getElementById("registerForm");
-    const princePasswordInput = document.getElementById("princePassword");
-    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
-
+    const loginForm = document.getElementById("loginForm");
     const nglForm = document.getElementById("nglForm");
     const targetOwnerInput = document.getElementById("targetOwner");
 
-    function setStatus(msg, color = "#fde047") {
+    const signupPasswordInput = document.getElementById("signupPassword");
+    const loginPasswordInput = document.getElementById("loginPassword");
+    const toggleSignupEye = document.getElementById("toggleSignupEye");
+    const toggleLoginEye = document.getElementById("toggleLoginEye");
+
+    const googleAuthBtnSignup = document.getElementById("googleAuthBtnSignup");
+    const googleAuthBtnLogin = document.getElementById("googleAuthBtnLogin");
+
+    function setStatus(msg, color = "#fff3b0") {
       statusEl.style.color = color;
       statusEl.textContent = msg;
     }
 
-    function switchMainTab(mode) {
-      if (mode === "account") {
-        tabAccountBtn.classList.add("active");
-        tabSendBtn.classList.remove("active");
-        accountSection.classList.remove("hidden");
-        sendSection.classList.add("hidden");
-      } else {
-        tabSendBtn.classList.add("active");
-        tabAccountBtn.classList.remove("active");
-        sendSection.classList.remove("hidden");
-        accountSection.classList.add("hidden");
-      }
+    function switchTab(tab) {
+      tabSignupBtn.classList.toggle("active", tab === "signup");
+      tabLoginBtn.classList.toggle("active", tab === "login");
+      tabSendBtn.classList.toggle("active", tab === "send");
+
+      signupSection.classList.toggle("hidden", tab !== "signup");
+      loginSection.classList.toggle("hidden", tab !== "login");
+      sendSection.classList.toggle("hidden", tab !== "send");
+      setStatus("");
     }
 
-    tabAccountBtn.addEventListener("click", () => switchMainTab("account"));
-    tabSendBtn.addEventListener("click", () => switchMainTab("send"));
+    tabSignupBtn.addEventListener("click", () => switchTab("signup"));
+    tabLoginBtn.addEventListener("click", () => switchTab("login"));
+    tabSendBtn.addEventListener("click", () => switchTab("send"));
 
-    // Ti zye pou wè / kache modpas la
-    togglePasswordBtn.addEventListener("click", () => {
-      const isPassword = princePasswordInput.type === "password";
-      princePasswordInput.type = isPassword ? "text" : "password";
-      togglePasswordBtn.textContent = isPassword ? "🙈" : "👁️";
-    });
+    function setupEyeToggle(btn, input) {
+      btn.addEventListener("click", () => {
+        const isPass = input.type === "password";
+        input.type = isPass ? "text" : "password";
+        btn.textContent = isPass ? "🙈" : "👁️";
+      });
+    }
 
-    function makeOwnerSlug(name, password) {
-      const cleanName = name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "prince";
-      const hashPart = btoa(unescape(encodeURIComponent(`${name}:${password}`))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8);
+    setupEyeToggle(toggleSignupEye, signupPasswordInput);
+    setupEyeToggle(toggleLoginEye, loginPasswordInput);
+
+    function makeOwnerId(name, password) {
+      const cleanName = name.trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "prince";
+      const hashPart = btoa(unescape(encodeURIComponent(`${name.trim()}:${password}`)))
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 8);
       return `${cleanName}_${hashPart}`;
     }
 
-    // Kreye kont epi voye itilizatè a dirèkteman sou newuser.html
-    registerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("princeName").value.trim();
-      const password = princePasswordInput.value;
-      if (!name || !password) return;
-
-      const ownerId = makeOwnerSlug(name, password);
+    function redirectToNewUser(ownerId, name) {
       localStorage.setItem("prince_xy_session", JSON.stringify({ ownerId, name }));
-      setStatus("𝐂𝐨𝐦𝐩𝐭𝐞 𝐜𝐫éé ! 𝐑𝐞𝐝𝐢𝐫𝐞𝐜𝐭𝐢𝐨𝐧 𝐯𝐞𝐫𝐬 𝐯𝐨𝐭𝐫𝐞 𝐞𝐬𝐩𝐚𝐜𝐞...");
-
+      setStatus("𝐑𝐞𝐝𝐢𝐫𝐞𝐜𝐭𝐢𝐨𝐧 𝐯𝐞𝐫𝐬 𝐯𝐨𝐭𝐫𝐞 𝐞𝐬𝐩𝐚𝐜𝐞...");
       setTimeout(() => {
         window.location.href = `newuser.html?owner=${encodeURIComponent(ownerId)}&name=${encodeURIComponent(name)}`;
-      }, 400);
+      }, 350);
+    }
+
+    // Création de compte
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const password = signupPasswordInput.value;
+      if (!name || !password) return;
+
+      const ownerId = makeOwnerId(name, password);
+      redirectToNewUser(ownerId, name);
     });
 
-    // Vwaye mesaj sou lyen an : voye kopi nan Gmail ou (Formspree) + sove pou mèt lyen an (Supabase)
+    // Connexion sur compte existant
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("loginName").value.trim();
+      const password = loginPasswordInput.value;
+      if (!name || !password) return;
+
+      const ownerId = makeOwnerId(name, password);
+      redirectToNewUser(ownerId, name);
+    });
+
+    // Connexion via Google (Supabase OAuth)
+    async function signInWithGoogle() {
+      setStatus("𝐂𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧 𝐯𝐢𝐚 𝐆𝐨𝐨𝐠𝐥𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...");
+      const redirectUrl = `${window.location.origin}${window.location.pathname.replace("index.html", "newuser.html")}`;
+
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: redirectUrl
+        }
+      });
+
+      if (error) {
+        setStatus(`𝐄𝐫𝐫𝐞𝐮𝐫 𝐆𝐨𝐨𝐠𝐥𝐞 : ${error.message}`, "#f87171");
+      }
+    }
+
+    googleAuthBtnSignup.addEventListener("click", signInWithGoogle);
+    googleAuthBtnLogin.addEventListener("click", signInWithGoogle);
+
+    // Envoi de message anonyme ou avec nom
     nglForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...", "#e2e8f0");
+      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...");
 
       const ownerId = targetOwnerInput.value.trim() || "prince-xy-default";
       const rawName = document.getElementById("senderName").value.trim();
@@ -401,20 +541,19 @@
           nglForm.reset();
           if (ownerId) targetOwnerInput.value = ownerId;
         } else {
-          setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐥𝐨𝐫𝐬 𝐝𝐞 𝐥'𝐞𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞.", "#f87171");
+          setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐥𝐨𝐫𝐬 𝐝𝐞 𝐥'𝐞𝐧𝐯𝐨𝐢.", "#f87171");
         }
       } catch (err) {
-        setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮. 𝐕𝐞𝐮𝐢𝐥𝐥𝐞𝐳 𝐫é𝐞𝐬𝐬𝐚𝐲𝐞𝐫.", "#f87171");
+        setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮.", "#f87171");
       }
     });
 
-    // Si yon moun klike sou lyen pèsonèl la (?prince=...)
     const params = new URLSearchParams(window.location.search);
     const princeParam = params.get("prince");
     if (princeParam) {
       targetOwnerInput.value = princeParam;
       sendSubtitle.textContent = "É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐩𝐨𝐮𝐫 𝐥𝐞 𝐩𝐫𝐨𝐩𝐫𝐢é𝐭𝐚𝐢𝐫𝐞 𝐝𝐮 𝐥𝐢𝐞𝐧.";
-      switchMainTab("send");
+      switchTab("send");
     }
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
