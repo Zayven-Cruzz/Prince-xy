@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐄𝐬𝐩𝐚𝐜𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐌𝐞𝐬 𝐌𝐞𝐬𝐬𝐚𝐠𝐞𝐬</title>
+  <title>𝐄𝐬𝐩𝐚𝐜𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐌𝐨𝐧 𝐋𝐢𝐞𝐧 & 𝐌𝐞𝐬 𝐌𝐞𝐬𝐬𝐚𝐠𝐞𝐬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,9 +18,7 @@
       --alu-2: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -80,20 +78,9 @@
       max-width: 465px;
       padding: 26px 24px;
       border-radius: 24px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.02) 0px,
-          rgba(255, 255, 255, 0.02) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        linear-gradient(155deg, rgba(44, 52, 66, 0.94), rgba(16, 20, 28, 0.98));
+      background: linear-gradient(155deg, rgba(44, 52, 66, 0.94), rgba(16, 20, 28, 0.98));
       border: 1.5px solid rgba(234, 179, 8, 0.55);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        0 0 30px rgba(234, 179, 8, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.28);
     }
 
     .top-bar {
@@ -127,15 +114,29 @@
       white-space: nowrap;
     }
 
-    .link-box {
+    .link-label {
       margin-top: 14px;
-      padding: 13px;
-      border-radius: 12px;
-      background: rgba(13, 17, 25, 0.92);
-      border: 1px dashed rgba(234, 179, 8, 0.65);
-      word-break: break-all;
-      font-size: 13px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--gold-1);
+    }
+
+    .link-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(234, 179, 8, 0.75);
+      background: rgba(11, 15, 23, 0.95);
+      color: #fef08a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .link-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--gold-1);
     }
 
     button {
@@ -212,7 +213,9 @@
       <a class="back-link" href="index.html">𝐀𝐜𝐜𝐮𝐞𝐢𝐥</a>
     </div>
 
-    <div class="link-box" id="shareLinkBox">𝐂𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞 𝐯𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧...</div>
+    <div class="link-label">𝐕𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 à 𝐩𝐚𝐫𝐭𝐚𝐠𝐞𝐫 :</div>
+    <input type="text" id="shareLinkInput" class="link-input" readonly />
+
     <button type="button" id="copyShareLinkBtn" class="primary-btn">𝐂𝐨𝐩𝐢𝐞𝐫 𝐦𝐨𝐧 𝐥𝐢𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
     <button type="button" id="refreshBtn" class="secondary-btn">𝐀𝐜𝐭𝐮𝐚𝐥𝐢𝐬𝐞𝐫 𝐦𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬</button>
 
@@ -221,33 +224,59 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_1](start_span)[span_1](end_span)
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (_) {}
 
     const welcomeTitle = document.getElementById("welcomeTitle");
-    const shareLinkBox = document.getElementById("shareLinkBox");
+    const shareLinkInput = document.getElementById("shareLinkInput");
     const copyShareLinkBtn = document.getElementById("copyShareLinkBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const messagesList = document.getElementById("messagesList");
     const statusEl = document.getElementById("status");
 
-    let activeOwnerId = null;
+    let activeOwnerId = "prince-xy-default";
     let activeShareUrl = "";
 
+    function readSavedSession() {
+      for (const store of [localStorage, sessionStorage]) {
+        try {
+          const raw = store.getItem("prince_xy_session");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.ownerId) return parsed;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
     function buildShareUrl(ownerId) {
-      return `${window.location.origin}${window.location.pathname.replace("newuser.html", "index.html")}?prince=${encodeURIComponent(ownerId)}`;
+      const origin = window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
+      const path = window.location.pathname || "/newuser.html";
+      const targetPath = path.includes("newuser.html")
+        ? path.replace("newuser.html", "index.html")
+        : `${path.replace(/\/$/, "")}/index.html`;
+      return `${origin}${targetPath}?prince=${encodeURIComponent(ownerId)}`;
     }
 
     async function initUserSpace() {
       const params = new URLSearchParams(window.location.search);
-      const savedSession = (() => {
-        try { return JSON.parse(localStorage.getItem("prince_xy_session") || "null"); }
-        catch (_) { return null; }
-      })();
+      const savedSession = readSavedSession();
 
-      const { data: authData } = await sb.auth.getUser();
-      const googleUser = authData?.user;
+      let googleUser = null;
+      if (sb) {
+        try {
+          const { data: authData } = await sb.auth.getUser();
+          googleUser = authData?.user || null;
+        } catch (_) {}
+      }
 
       if (googleUser) {
         activeOwnerId = googleUser.id;
@@ -260,18 +289,29 @@
       }
 
       activeShareUrl = buildShareUrl(activeOwnerId);
-      shareLinkBox.innerHTML = `<div><strong>𝐕𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 à 𝐩𝐚𝐫𝐭𝐚𝐠𝐞𝐫 :</strong></div><div>${activeShareUrl}</div>`;
+      shareLinkInput.value = activeShareUrl;
       await loadMessages();
     }
 
     copyShareLinkBtn.addEventListener("click", async () => {
       if (!activeShareUrl) return;
-      await navigator.clipboard.writeText(activeShareUrl);
-      statusEl.textContent = "𝐋𝐢𝐞𝐧 𝐜𝐨𝐩𝐢é 𝐝𝐚𝐧𝐬 𝐥𝐞 𝐩𝐫𝐞𝐬𝐬𝐞-𝐩𝐚𝐩𝐢𝐞𝐫𝐬 !";
+      shareLinkInput.select();
+      shareLinkInput.setSelectionRange(0, activeShareUrl.length);
+      try {
+        await navigator.clipboard.writeText(activeShareUrl);
+        statusEl.textContent = "𝐋𝐢𝐞𝐧 𝐜𝐨𝐩𝐢é 𝐚𝐯è𝐜 𝐬𝐮𝐜𝐜è𝐬 !";
+      } catch (_) {
+        document.execCommand("copy");
+        statusEl.textContent = "𝐋𝐢𝐞𝐧 𝐬é𝐥𝐞𝐜𝐭𝐢𝐨𝐧𝐧é / 𝐜𝐨𝐩𝐢é !";
+      }
     });
 
     async function loadMessages() {
-      if (!activeOwnerId) return;
+      if (!sb) {
+        messagesList.innerHTML = `<div class="msg-item">𝐏𝐚𝐫𝐭𝐚𝐠𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 𝐜𝐢-𝐝𝐞𝐬𝐬𝐮𝐬 𝐩𝐨𝐮𝐫 𝐫𝐞𝐜𝐞𝐯𝐨𝐢𝐫 𝐝𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬.</div>`;
+        return;
+      }
+
       statusEl.textContent = "𝐂𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬...";
       messagesList.innerHTML = "";
 
@@ -307,6 +347,5 @@
     refreshBtn.addEventListener("click", loadMessages);
     initUserSpace();
   </script>
-  <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
 </html>
