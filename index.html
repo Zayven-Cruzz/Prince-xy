@@ -155,7 +155,7 @@
       margin: 8px 0 14px;
     }
 
-    input, textarea, .primary-btn, .secondary-btn {
+    input, textarea, .primary-btn {
       width: 100%;
       margin-top: 11px;
       padding: 12px 14px;
@@ -183,6 +183,30 @@
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
     }
 
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-top: 11px;
+    }
+
+    .password-wrapper input {
+      margin-top: 0;
+      padding-right: 46px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: #fde047;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 6px;
+      line-height: 1;
+    }
+
     .primary-btn {
       background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
       color: #0f131a;
@@ -199,51 +223,8 @@
       filter: brightness(1.06);
     }
 
-    .secondary-btn {
-      background: rgba(148, 163, 184, 0.14);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .hidden {
       display: none;
-    }
-
-    .link-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px dashed rgba(250, 204, 21, 0.65);
-      word-break: break-all;
-      font-size: 13px;
-      color: #fde047;
-    }
-
-    .inbox-list {
-      margin-top: 14px;
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .msg-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(17, 22, 31, 0.95);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      font-size: 13px;
-    }
-
-    .msg-meta {
-      color: #fde047;
-      font-weight: 700;
-      font-size: 12px;
-      margin-bottom: 4px;
     }
 
     #status {
@@ -256,7 +237,6 @@
   </style>
 </head>
 <body>
-  <!-- Arrière-plan Funny Animated -->
   <div class="funny-bg" aria-hidden="true">
     <span class="floater">🤫</span>
     <span class="floater">💌</span>
@@ -275,36 +255,31 @@
     </div>
 
     <div class="tabs">
-      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐊𝐫𝐞𝐲𝐞 𝐊𝐨𝐧𝐭</button>
-      <button type="button" id="tabSendBtn" class="tab-btn">𝐕𝐨𝐲𝐞𝐲𝐞 𝐌𝐞𝐬𝐚𝐣</button>
+      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐂𝐫é𝐞𝐫 𝐮𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
+      <button type="button" id="tabSendBtn" class="tab-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
     </div>
 
-    <!-- SEKSYON 1 : KREYASYON KONT PRINCE-XY (NON + MODPAS SÈLMAN) -->
+    <!-- SECTION 1 : CRÉATION DE COMPTE PRINCE-XY -->
     <div id="accountSection">
-      <p class="subtitle">𝐌𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐚𝐤 𝐦𝐨𝐝𝐩𝐚𝐬 𝐨𝐮 𝐬è𝐥𝐦𝐚𝐧 𝐩𝐨𝐮 𝐤𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐨𝐮 𝐚𝐤 𝐥𝐲𝐞𝐧 𝐩è𝐬𝐨𝐧è𝐥 𝐨𝐮.</p>
+      <p class="subtitle">𝐄𝐧𝐭𝐫𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐞𝐭 𝐯𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞 𝐩𝐨𝐮𝐫 𝐜𝐫é𝐞𝐫 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐞𝐭 𝐚𝐜𝐜é𝐝𝐞𝐫 à 𝐯𝐨𝐭𝐫𝐞 𝐞𝐬𝐩𝐚𝐜𝐞 𝐩𝐫𝐢𝐯é.</p>
 
       <form id="registerForm">
-        <input type="text" id="princeName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
-        <input type="password" id="princePassword" placeholder="𝐌𝐨𝐝𝐩𝐚𝐬 𝐨𝐮" minlength="4" required />
-        <button type="submit" class="primary-btn" id="createAccountBtn">𝐊𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+        <input type="text" id="princeName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
+        <div class="password-wrapper">
+          <input type="password" id="princePassword" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" minlength="4" required />
+          <button type="button" class="eye-btn" id="togglePasswordBtn" aria-label="Afficher ou masquer le mot de passe">👁️</button>
+        </div>
+        <button type="submit" class="primary-btn" id="createAccountBtn">𝐂𝐫é𝐞𝐫 𝐥𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
       </form>
-
-      <!-- Lyen pèsonèl itilizatè a + bwat mesaj prive li -->
-      <div id="userDashboard" class="hidden">
-        <div class="link-box" id="personalLinkBox"></div>
-        <button type="button" id="copyLinkBtn" class="secondary-btn">𝐊𝐨𝐩𝐲𝐞 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐦𝐰𝐞𝐧</button>
-        <button type="button" id="refreshInboxBtn" class="secondary-btn">𝐂𝐡𝐚𝐣𝐞 𝐦𝐞𝐬𝐚𝐣 𝐩𝐫𝐢𝐯𝐞 𝐦𝐰𝐞𝐧</button>
-        <div id="privateInbox" class="inbox-list"></div>
-      </div>
     </div>
 
-    <!-- SEKSYON 2 : VWAYE MESAJ ANONIM OSWA AVÈK NON -->
+    <!-- SECTION 2 : ENVOI DE MESSAGE ANONYME OU AVEC NOM -->
     <div id="sendSection" class="hidden">
-      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐫𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐚𝐧𝐨𝐧𝐢𝐦 𝐨𝐮𝐛𝐲𝐞𝐧 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐚𝐧𝐯𝐚𝐧 𝐨𝐮 𝐯𝐨𝐲𝐞 𝐥.</p>
+      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐚𝐣𝐨𝐮𝐭𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐚𝐯𝐚𝐧𝐭 𝐝'𝐞𝐧𝐯𝐨𝐲𝐞𝐫.</p>
 
       <form id="nglForm">
         <input type="hidden" id="targetOwner" value="prince-xy-default" />
-        <input type="text" id="senderName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐨𝐩𝐬𝐲𝐨𝐧è𝐥 — 𝐥è𝐬𝐞 𝐯𝐢𝐝 𝐩𝐨𝐮 𝐀𝐧𝐨𝐧𝐢𝐦)" />
+        <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐨𝐩𝐭𝐢𝐨𝐧𝐧𝐞𝐥 — 𝐥𝐚𝐢𝐬𝐬𝐞𝐳 𝐯𝐢𝐝𝐞 𝐩𝐨𝐮𝐫 𝐀𝐧𝐨𝐧𝐲𝐦𝐞)" />
         <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
         <button type="submit" class="primary-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
       </form>
@@ -314,16 +289,11 @@
   </div>
 
   <script>
-    // ==========================================
-    // 1. KONFIGIRASYON SUPABASE & FORMSPREE
-    // ==========================================
-    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_1](start_span)[span_1](end_span)
     const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let currentOwnerId = null;
 
     const statusEl = document.getElementById("status");
     const tabAccountBtn = document.getElementById("tabAccountBtn");
@@ -333,11 +303,8 @@
     const sendSubtitle = document.getElementById("sendSubtitle");
 
     const registerForm = document.getElementById("registerForm");
-    const userDashboard = document.getElementById("userDashboard");
-    const personalLinkBox = document.getElementById("personalLinkBox");
-    const copyLinkBtn = document.getElementById("copyLinkBtn");
-    const refreshInboxBtn = document.getElementById("refreshInboxBtn");
-    const privateInbox = document.getElementById("privateInbox");
+    const princePasswordInput = document.getElementById("princePassword");
+    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
 
     const nglForm = document.getElementById("nglForm");
     const targetOwnerInput = document.getElementById("targetOwner");
@@ -364,87 +331,43 @@
     tabAccountBtn.addEventListener("click", () => switchMainTab("account"));
     tabSendBtn.addEventListener("click", () => switchMainTab("send"));
 
+    // Ti zye pou wè / kache modpas la
+    togglePasswordBtn.addEventListener("click", () => {
+      const isPassword = princePasswordInput.type === "password";
+      princePasswordInput.type = isPassword ? "text" : "password";
+      togglePasswordBtn.textContent = isPassword ? "🙈" : "👁️";
+    });
+
     function makeOwnerSlug(name, password) {
       const cleanName = name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "prince";
       const hashPart = btoa(unescape(encodeURIComponent(`${name}:${password}`))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8);
       return `${cleanName}_${hashPart}`;
     }
 
-    function buildPersonalLink(ownerId) {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}?prince=${encodeURIComponent(ownerId)}`;
-    }
-
-    function showDashboard(ownerId, displayName) {
-      currentOwnerId = ownerId;
-      const link = buildPersonalLink(ownerId);
-      personalLinkBox.innerHTML = `<div><strong>${displayName}</strong></div><div>${link}</div>`;
-      userDashboard.classList.remove("hidden");
-      loadPrivateMessages(ownerId);
-    }
-
-    // Kreyasyon kont ak Non + Modpas sèlman
+    // Kreye kont epi voye itilizatè a dirèkteman sou newuser.html
     registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("princeName").value.trim();
-      const password = document.getElementById("princePassword").value;
+      const password = princePasswordInput.value;
       if (!name || !password) return;
 
       const ownerId = makeOwnerSlug(name, password);
       localStorage.setItem("prince_xy_session", JSON.stringify({ ownerId, name }));
-      setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐩è𝐬𝐨𝐧è𝐥 𝐨𝐮 𝐚.");
-      showDashboard(ownerId, name);
-    });
+      setStatus("𝐂𝐨𝐦𝐩𝐭𝐞 𝐜𝐫éé ! 𝐑𝐞𝐝𝐢𝐫𝐞𝐜𝐭𝐢𝐨𝐧 𝐯𝐞𝐫𝐬 𝐯𝐨𝐭𝐫𝐞 𝐞𝐬𝐩𝐚𝐜𝐞...");
 
-    copyLinkBtn.addEventListener("click", async () => {
-      if (!currentOwnerId) return;
-      await navigator.clipboard.writeText(buildPersonalLink(currentOwnerId));
-      setStatus("𝐋𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚 𝐤𝐨𝐩𝐲𝐞 !");
-    });
-
-    async function loadPrivateMessages(ownerId) {
-      if (!ownerId) return;
-      privateInbox.innerHTML = "";
-
-      const { data, error } = await sb
-        .from("prince_messages")
-        .select("*")
-        .eq("owner_id", ownerId)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        privateInbox.innerHTML = `<div class="msg-item">𝐄𝐧𝐟ò𝐦𝐚𝐬𝐲𝐨𝐧 : 𝐊𝐨𝐧𝐟𝐢𝐠𝐢𝐫𝐞 𝐭𝐚𝐛 <code>prince_messages</code> 𝐬𝐨𝐮 𝐒𝐮𝐩𝐚𝐛𝐚𝐬𝐞.</div>`;
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        privateInbox.innerHTML = `<div class="msg-item">𝐏𝐨𝐤ò 𝐠𝐞𝐧 𝐦𝐞𝐬𝐚𝐣 𝐩𝐨𝐮 𝐤𝐨𝐧𝐭 𝐬𝐚 𝐚.</div>`;
-        return;
-      }
-
-      data.forEach((m) => {
-        const div = document.createElement("div");
-        div.className = "msg-item";
-        div.innerHTML = `
-          <div class="msg-meta">${m.sender_name || "𝐀𝐧𝐨𝐧𝐢𝐦"} • ${new Date(m.created_at).toLocaleString("fr-FR")}</div>
-          <div>${m.message}</div>
-        `;
-        privateInbox.appendChild(div);
-      });
-    }
-
-    refreshInboxBtn.addEventListener("click", () => {
-      if (currentOwnerId) loadPrivateMessages(currentOwnerId);
+      setTimeout(() => {
+        window.location.href = `newuser.html?owner=${encodeURIComponent(ownerId)}&name=${encodeURIComponent(name)}`;
+      }, 400);
     });
 
     // Vwaye mesaj sou lyen an : voye kopi nan Gmail ou (Formspree) + sove pou mèt lyen an (Supabase)
     nglForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚 𝐚𝐧 𝐤𝐨𝐮...", "#e2e8f0");
+      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...", "#e2e8f0");
 
       const ownerId = targetOwnerInput.value.trim() || "prince-xy-default";
       const rawName = document.getElementById("senderName").value.trim();
-      const senderName = rawName ? rawName : "𝐀𝐧𝐨𝐧𝐢𝐦";
+      const senderName = rawName ? rawName : "𝐀𝐧𝐨𝐧𝐲𝐦𝐞";
       const messageText = document.getElementById("messageText").value.trim();
 
       const payload = {
@@ -474,16 +397,14 @@
         ]);
 
         if (res.ok) {
-          setStatus("𝐌𝐞𝐬𝐚𝐣 𝐥𝐚 𝐯𝐨𝐲𝐞 𝐚𝐯è𝐤 𝐬𝐮𝐤𝐬è !");
+          setStatus("𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯è𝐜 𝐬𝐮𝐜𝐜è𝐬 !");
           nglForm.reset();
-          if (currentOwnerId === ownerId) {
-            loadPrivateMessages(ownerId);
-          }
+          if (ownerId) targetOwnerInput.value = ownerId;
         } else {
-          setStatus("𝐄𝐫è 𝐩𝐚𝐧𝐝𝐚𝐧 𝐯𝐨𝐲𝐞 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚.", "#f87171");
+          setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐥𝐨𝐫𝐬 𝐝𝐞 𝐥'𝐞𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞.", "#f87171");
         }
       } catch (err) {
-        setStatus("𝐄𝐫è 𝐫𝐞𝐳𝐨. 𝐓𝐚𝐧𝐩𝐫𝐢 𝐞𝐬𝐞𝐲𝐞 𝐚𝐧𝐤ò.", "#f87171");
+        setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮. 𝐕𝐞𝐮𝐢𝐥𝐥𝐞𝐳 𝐫é𝐞𝐬𝐬𝐚𝐲𝐞𝐫.", "#f87171");
       }
     });
 
@@ -492,18 +413,8 @@
     const princeParam = params.get("prince");
     if (princeParam) {
       targetOwnerInput.value = princeParam;
-      sendSubtitle.textContent = "É𝐜𝐫𝐢𝐫𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐚𝐧𝐨𝐧𝐢𝐦 𝐨𝐮𝐛𝐲𝐞𝐧 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐩𝐨𝐮 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚.";
+      sendSubtitle.textContent = "É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐩𝐨𝐮𝐫 𝐥𝐞 𝐩𝐫𝐨𝐩𝐫𝐢é𝐭𝐚𝐢𝐫𝐞 𝐝𝐮 𝐥𝐢𝐞𝐧.";
       switchMainTab("send");
-    } else {
-      const savedSession = localStorage.getItem("prince_xy_session");
-      if (savedSession) {
-        try {
-          const parsed = JSON.parse(savedSession);
-          if (parsed?.ownerId) {
-            showDashboard(parsed.ownerId, parsed.name || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘");
-          }
-        } catch (_) {}
-      }
     }
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
