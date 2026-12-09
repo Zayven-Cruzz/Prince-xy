@@ -3,233 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝕭𝖔î𝖙𝖊 𝕹𝕲𝕷</title>
+  <title>𝐁𝐨î𝐭𝐞 𝐍𝐆𝐋 • 𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
   <style>
-    :root {
-      --gold: #d4af37;
-      --gold-bright: #f5d061;
-      --gold-dark: #9c7614;
-      --alu-light: #e2e8f0;
-      --alu-mid: #94a3b8;
-      --alu-dark: #181d23;
-      --alu-card: rgba(24, 29, 35, 0.86);
-      --alu-input: rgba(15, 19, 24, 0.88);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0e1217;
-      color: var(--alu-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(-45deg, #0b0e14, #1e2530, #2c2414, #121720);
+      background-size: 400% 400%;
+      animation: gradientBG 14s ease infinite;
+      color: #e2e8f0;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
       padding: 16px;
+      overflow: hidden;
       position: relative;
-      overflow-x: hidden;
     }
 
-    /* Image d'arrière-plan + voile métallique or & aluminium */
-    .bg-image {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(135deg, rgba(14, 18, 23, 0.86), rgba(28, 34, 43, 0.78), rgba(14, 18, 23, 0.90)),
-        url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      z-index: -3;
-      transform: scale(1.03);
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    /* Éléments animés en arrière-plan */
-    .bg-animation {
+    /* Arrière-plan Animated Funny */
+    .funny-bg {
       position: fixed;
-      inset: 0;
-      z-index: -2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
 
-    .orb {
+    .floater {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(55px);
-      opacity: 0.34;
+      bottom: -80px;
+      font-size: 28px;
+      opacity: 0.45;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
+      animation: floatUpWiggle linear infinite;
     }
 
-    .orb-gold {
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, var(--gold-bright), var(--gold-dark));
-      top: 8%;
-      left: 8%;
-      animation: floatGold 9s ease-in-out infinite alternate;
-    }
+    .floater:nth-child(1) { left: 8%;  animation-duration: 11s; animation-delay: 0s;   font-size: 32px; }
+    .floater:nth-child(2) { left: 22%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
+    .floater:nth-child(3) { left: 38%; animation-duration: 12s; animation-delay: 4s;   font-size: 36px; }
+    .floater:nth-child(4) { left: 55%; animation-duration: 16s; animation-delay: 1s;   font-size: 26px; }
+    .floater:nth-child(5) { left: 72%; animation-duration: 10s; animation-delay: 3s;   font-size: 34px; }
+    .floater:nth-child(6) { left: 88%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
+    .floater:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
+    .floater:nth-child(8) { left: 80%; animation-duration: 11s; animation-delay: 7s;   font-size: 25px; }
 
-    .orb-alu {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, #f1f5f9, #64748b);
-      bottom: 8%;
-      right: 8%;
-      animation: floatAlu 11s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatGold {
+    @keyframes floatUpWiggle {
       0% {
-        transform: translate(0px, 0px) scale(1);
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
       }
+      15% { opacity: 0.55; }
+      50% { transform: translateY(-50vh) rotate(22deg) scale(1.15); }
+      75% { transform: translateY(-78vh) rotate(-18deg) scale(1.05); }
       100% {
-        transform: translate(45px, 35px) scale(1.12);
+        transform: translateY(-115vh) rotate(35deg) scale(0.9);
+        opacity: 0;
       }
     }
 
-    @keyframes floatAlu {
-      0% {
-        transform: translate(0px, 0px) scale(1);
-      }
-      100% {
-        transform: translate(-40px, -30px) scale(1.08);
-      }
-    }
-
+    /* Kat Or & Aliminyòm */
     .card {
-      background: var(--alu-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 24px;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 420px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(241, 245, 249, 0.25);
       position: relative;
       z-index: 1;
+      background: linear-gradient(145deg, rgba(45, 53, 66, 0.9), rgba(18, 22, 30, 0.95));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 28px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 430px;
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 0 25px rgba(212, 175, 55, 0.15);
     }
 
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
       gap: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.15);
+      padding-bottom: 12px;
     }
 
     h2 {
       margin: 0;
-      font-size: 22px;
-      letter-spacing: 0.4px;
-      background: linear-gradient(90deg, var(--gold-bright), var(--alu-light), var(--gold));
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #f8fafc 0%, #fde047 50%, #d4af37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .secret-link {
       font-size: 13px;
-      color: var(--gold-bright);
+      color: #fde047;
       text-decoration: none;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(148, 163, 184, 0.1);
-      transition: background 0.2s ease, color 0.2s ease;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       white-space: nowrap;
+      transition: all 0.3s ease;
     }
 
     .secret-link:hover {
-      background: rgba(212, 175, 55, 0.2);
-      color: #ffffff;
+      background: linear-gradient(135deg, #d4af37, #fef08a);
+      color: #0f131a;
+      transform: scale(1.05);
     }
 
     .subtitle {
-      color: var(--alu-mid);
+      color: #cbd5e1;
       font-size: 14px;
-      margin-top: 6px;
-      margin-bottom: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
+      margin-top: 8px;
+      margin-bottom: 16px;
     }
 
     input, textarea, button {
       width: 100%;
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.3s ease;
     }
 
     input, textarea {
-      background: var(--alu-input);
-      color: var(--alu-light);
+      background: linear-gradient(180deg, #11161f 0%, #19202c 100%);
+      color: #f8fafc;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     input::placeholder, textarea::placeholder {
-      color: #64748b;
+      color: #94a3b8;
     }
 
     input:focus, textarea:focus {
       outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      border-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35), inset 0 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     button {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
-      color: #11151a;
-      border: none;
+      background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
+      color: #0f131a;
+      border: 1px solid #fef08a;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      font-size: 16px;
       cursor: pointer;
-      margin-top: 14px;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-top: 16px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
     }
 
     button:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(0);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.55);
+      filter: brightness(1.08);
     }
 
     #status {
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--gold-bright);
+      margin-top: 14px;
+      font-size: 14.5px;
+      text-align: center;
+      color: #fde047;
       min-height: 20px;
-      word-break: break-word;
     }
   </style>
-</head
-    <div class="bg-image"></div>
-  <div class="bg-animation">
-    <div class="orb orb-gold"></div>
-    <div class="orb orb-alu"></div>
+</head>
+<body>
+  <!-- Arrière-plan Funny Animated -->
+  <div class="funny-bg" aria-hidden="true">
+    <span class="floater">🤫</span>
+    <span class="floater">💌</span>
+    <span class="floater">👀</span>
+    <span class="floater">👻</span>
+    <span class="floater">✨</span>
+    <span class="floater">🕊️</span>
+    <span class="floater">🤭</span>
+    <span class="floater">💫</span>
   </div>
 
   <div class="card">
     <div class="top-bar">
       <h2>𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</h2>
-      <a class="secret-link" href="secret.html">𝕻𝖆𝖌𝖊 𝖘𝖊𝖈𝖗è𝖙𝖊</a>
+      <a class="secret-link" href="secret.html">𝐏𝐚𝐠𝐞 𝐬𝐞𝐜𝐫è𝐭𝐞</a>
     </div>
     <p class="subtitle">𝐕𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐬𝐞𝐫𝐚 𝐞𝐧𝐯𝐨𝐲é 𝐝𝐢𝐫𝐞𝐜𝐭𝐞𝐦𝐞𝐧𝐭 𝐬𝐚𝐧𝐬 𝐪𝐮𝐞 𝐯𝐨𝐮𝐬 𝐯𝐨𝐲𝐢𝐞𝐳 𝐥'𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥 𝐝𝐮 𝐝𝐞𝐬𝐭𝐢𝐧𝐚𝐭𝐚𝐢𝐫𝐞.</p>
 
     <form id="nglForm">
-      <input type="text" id="senderName" placeholder="Votre nom (ex. : Anonyme ou pseudo)" required />
-      <textarea id="messageText" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+      <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐀𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐩𝐬𝐞𝐮𝐝𝐨)" required />
+      <input type="email" id="senderEmail" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥" required />
+      <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
       <button type="submit">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
     </form>
     <div id="status"></div>
@@ -239,10 +225,10 @@
     const form = document.getElementById("nglForm");
     const statusEl = document.getElementById("status");
 
-    // 1. Point de terminaison e-mail (Formspree)
+    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
-    // 2. Endpoint JSON / Storage (JSONBin.io)
+    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
     const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/6b18d45e9ae09061bba1afc0";
     const JSON_STORAGE_KEY = "$2a$10$k4dDx7azmHZ6n6pMbpQBDe2YP2R7Ge6VIezX32oNNTd2S/fu1Hj3.";
 
@@ -265,28 +251,24 @@
 
       messages.push(entry);
 
-      const putRes = await fetch(JSON_STORAGE_URL, {
+      await fetch(JSON_STORAGE_URL, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           "X-Master-Key": JSON_STORAGE_KEY
         },
-        body: JSON.stringify({ messages })
+        body: JSON.stringify(messages)
       });
-
-      if (!putRes.ok) {
-        throw new Error(`JSONBin ${putRes.status}`);
-      }
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusEl.style.color = "#cbd5e1";
-      statusEl.textContent = "Envoi en cours...";
+      statusEl.style.color = "#e2e8f0";
+      statusEl.textContent = "𝐄𝐧𝐯𝐨𝐢 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
 
       const payload = {
         name: document.getElementById("senderName").value.trim(),
-        email: "Non renseigné",
+        email: document.getElementById("senderEmail").value.trim(),
         message: document.getElementById("messageText").value.trim(),
         date: new Date().toLocaleString("fr-FR")
       };
@@ -301,29 +283,23 @@
           body: JSON.stringify(payload)
         });
 
-        let savedToBin = false;
-        try {
-          await saveToJsonStorage(payload);
-          savedToBin = true;
-        } catch (storageErr) {
-          console.warn("Erreur stockage JSON :", storageErr);
-        }
-
         if (res.ok) {
-          statusEl.style.color = "#f5d061";
-          statusEl.textContent = savedToBin
-            ? "Message envoyé avec succès !"
-            : "Message envoyé (stockage JSON non mis à jour).";
+          try {
+            await saveToJsonStorage(payload);
+          } catch (storageErr) {
+            console.warn("Erreur stockage JSON :", storageErr);
+          }
+
+          statusEl.style.color = "#fde047";
+          statusEl.textContent = "𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯𝐞𝐜 𝐬𝐮𝐜𝐜è𝐬 !";
           form.reset();
         } else {
-          const errData = await res.json().catch(() => ({}));
-          const detail = errData.error || errData.errors?.[0]?.message || "Veuillez réessayer.";
           statusEl.style.color = "#f87171";
-          statusEl.textContent = `Erreur (${res.status}) : ${detail}`;
+          statusEl.textContent = "𝐔𝐧𝐞 𝐞𝐫𝐫𝐞𝐮𝐫 𝐬'𝐞𝐬𝐭 𝐩𝐫𝐨𝐝𝐮𝐢𝐭𝐞.";
         }
       } catch (err) {
         statusEl.style.color = "#f87171";
-        statusEl.textContent = "Erreur réseau. Vérifiez votre connexion.";
+        statusEl.textContent = "𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮.";
       }
     });
   </script>
