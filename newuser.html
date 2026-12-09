@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝐄𝐬𝐩𝐚𝐜𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐌𝐞𝐬 𝐌𝐞𝐬𝐬𝐚𝐠𝐞𝐬</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(-45deg, #0b0e14, #1e2530, #2c2414, #121720);
+      background-size: 400% 400%;
+      animation: gradientBG 14s ease infinite;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .funny-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -80px;
+      font-size: 28px;
+      opacity: 0.45;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
+      animation: floatUpWiggle linear infinite;
+    }
+
+    .floater:nth-child(1) { left: 8%;  animation-duration: 11s; animation-delay: 0s;   font-size: 32px; }
+    .floater:nth-child(2) { left: 22%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
+    .floater:nth-child(3) { left: 38%; animation-duration: 12s; animation-delay: 4s;   font-size: 36px; }
+    .floater:nth-child(4) { left: 55%; animation-duration: 16s; animation-delay: 1s;   font-size: 26px; }
+    .floater:nth-child(5) { left: 72%; animation-duration: 10s; animation-delay: 3s;   font-size: 34px; }
+    .floater:nth-child(6) { left: 88%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
+    .floater:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
+    .floater:nth-child(8) { left: 80%; animation-duration: 11s; animation-delay: 7s;   font-size: 25px; }
+
+    @keyframes floatUpWiggle {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.55; }
+      50% { transform: translateY(-50vh) rotate(22deg) scale(1.15); }
+      75% { transform: translateY(-78vh) rotate(-18deg) scale(1.05); }
+      100% { transform: translateY(-115vh) rotate(35deg) scale(0.9); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(145deg, rgba(45, 53, 66, 0.92), rgba(18, 22, 30, 0.96));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 26px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 0 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.16);
+      padding-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      background: linear-gradient(90deg, #f8fafc 0%, #fde047 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .back-link {
+      font-size: 12.5px;
+      color: #fde047;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      white-space: nowrap;
+    }
+
+    .link-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px dashed rgba(250, 204, 21, 0.65);
+      word-break: break-all;
+      font-size: 13px;
+      color: #fde047;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #b4860b 0%, #facc15 50%, #d4af37 100%);
+      color: #0f131a;
+      border: 1px solid #fef08a;
+    }
+
+    .secondary-btn {
+      background: rgba(148, 163, 184, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .inbox-list {
+      margin-top: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(17, 22, 31, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 13.5px;
+    }
+
+    .msg-meta {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      color: #fde047;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="funny-bg" aria-hidden="true">
+    <span class="floater">🤫</span>
+    <span class="floater">💌</span>
+    <span class="floater">👀</span>
+    <span class="floater">👻</span>
+    <span class="floater">✨</span>
+    <span class="floater">🕊️</span>
+    <span class="floater">🤭</span>
+    <span class="floater">💫</span>
+  </div>
+
+  <div class="card">
+    <div class="top-bar">
+      <h2 id="welcomeTitle">𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</h2>
+      <a class="back-link" href="index.html">𝐀𝐜𝐜𝐮𝐞𝐢𝐥</a>
+    </div>
+
+    <div class="link-box" id="shareLinkBox">𝐂𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞 𝐯𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧...</div>
+    <button type="button" id="copyShareLinkBtn" class="primary-btn">𝐂𝐨𝐩𝐢𝐞𝐫 𝐦𝐨𝐧 𝐥𝐢𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+    <button type="button" id="refreshBtn" class="secondary-btn">𝐀𝐜𝐭𝐮𝐚𝐥𝐢𝐬𝐞𝐫 𝐦𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬</button>
+
+    <div id="status"></div>
+    <div id="messagesList" class="inbox-list"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";[span_2](start_span)[span_2](end_span)
+    const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const params = new URLSearchParams(window.location.search);
+    const savedSession = (() => {
+      try { return JSON.parse(localStorage.getItem("prince_xy_session") || "null"); }
+      catch (_) { return null; }
+    })();
+
+    const ownerId = params.get("owner") || savedSession?.ownerId || "prince-xy-default";
+    const userName = params.get("name") || savedSession?.name || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘";
+
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const shareLinkBox = document.getElementById("shareLinkBox");
+    const copyShareLinkBtn = document.getElementById("copyShareLinkBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const messagesList = document.getElementById("messagesList");
+    const statusEl = document.getElementById("status");
+
+    welcomeTitle.textContent = `𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐮𝐞 • ${userName}`;
+
+    const shareUrl = `${window.location.origin}${window.location.pathname.replace("newuser.html", "index.html")}?prince=${encodeURIComponent(ownerId)}`;
+    shareLinkBox.innerHTML = `<div><strong>𝐕𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 à 𝐩𝐚𝐫𝐭𝐚𝐠𝐞𝐫 :</strong></div><div>${shareUrl}</div>`;
+
+    copyShareLinkBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(shareUrl);
+      statusEl.textContent = "𝐋𝐢𝐞𝐧 𝐜𝐨𝐩𝐢é 𝐝𝐚𝐧𝐬 𝐥𝐞 𝐩𝐫𝐞𝐬𝐬𝐞-𝐩𝐚𝐩𝐢𝐞𝐫𝐬 !";
+    });
+
+    async function loadMessages() {
+      statusEl.textContent = "𝐂𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬...";
+      messagesList.innerHTML = "";
+
+      const { data, error } = await sb
+        .from("prince_messages")
+        .select("*")
+        .eq("owner_id", ownerId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        statusEl.textContent = "𝐄𝐫𝐫𝐞𝐮𝐫 𝐝𝐞 𝐜𝐡𝐚𝐫𝐠𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 𝐦𝐞𝐬𝐬𝐚𝐠𝐞𝐬.";
+        return;
+      }
+
+      statusEl.textContent = "";
+
+      if (!data || data.length === 0) {
+        messagesList.innerHTML = `<div class="msg-item">𝐀𝐮𝐜𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐫𝐞ç𝐮 𝐩𝐨𝐮𝐫 𝐥'𝐢𝐧𝐬𝐭𝐚𝐧𝐭. 𝐏𝐚𝐫𝐭𝐚𝐠𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐥𝐢𝐞𝐧 !</div>`;
+        return;
+      }
+
+      data.forEach((msg) => {
+        const div = document.createElement("div");
+        div.className = "msg-item";
+        div.innerHTML = `
+          <div class="msg-meta">${msg.sender_name || "𝐀𝐧𝐨𝐧𝐲𝐦𝐞"} • ${new Date(msg.created_at).toLocaleString("fr-FR")}</div>
+          <div>${msg.message}</div>
+        `;
+        messagesList.appendChild(div);
+      });
+    }
+
+    refreshBtn.addEventListener("click", loadMessages);
+    loadMessages();
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
+</body>
+</html>
