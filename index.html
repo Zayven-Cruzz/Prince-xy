@@ -12,8 +12,8 @@
       --alu-light: #e2e8f0;
       --alu-mid: #94a3b8;
       --alu-dark: #181d23;
-      --alu-card: #1d232b;
-      --alu-input: #11151a;
+      --alu-card: rgba(29, 35, 43, 0.88);
+      --alu-input: rgba(17, 21, 26, 0.92);
     }
 
     * {
@@ -30,10 +30,94 @@
       min-height: 100vh;
       margin: 0;
       padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Arrière-plan animé avec plusieurs emojis + lueurs or & aluminium */
+    .emoji-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.25;
+    }
+
+    .glow-gold {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, var(--gold-bright), var(--gold-dark));
+      top: 6%;
+      left: 6%;
+      animation: pulseOrb 8s ease-in-out infinite alternate;
+    }
+
+    .glow-alu {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #f1f5f9, #64748b);
+      bottom: 6%;
+      right: 6%;
+      animation: pulseOrb 10s ease-in-out infinite alternate-reverse;
+    }
+
+    .bg-emoji {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.55;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+      user-select: none;
+    }
+
+    .e1 { top: 8%; left: 10%; font-size: 32px; animation: floatDrift1 7s ease-in-out infinite alternate; }
+    .e2 { top: 14%; right: 12%; font-size: 26px; animation: floatDrift2 8.5s ease-in-out infinite alternate; }
+    .e3 { top: 38%; left: 6%; font-size: 25px; animation: floatDrift2 9s ease-in-out infinite alternate; }
+    .e4 { top: 45%; right: 8%; font-size: 30px; animation: floatDrift1 7.5s ease-in-out infinite alternate; }
+    .e5 { bottom: 18%; left: 12%; font-size: 30px; animation: floatDrift1 8s ease-in-out infinite alternate; }
+    .e6 { bottom: 12%; right: 14%; font-size: 28px; animation: floatDrift2 9.5s ease-in-out infinite alternate; }
+    .e7 { top: 6%; left: 50%; font-size: 24px; animation: floatDrift2 6.8s ease-in-out infinite alternate; }
+    .e8 { bottom: 8%; left: 46%; font-size: 26px; animation: floatDrift1 7.8s ease-in-out infinite alternate; }
+
+    @keyframes floatDrift1 {
+      0% {
+        transform: translate(0px, 0px) rotate(-8deg) scale(0.95);
+      }
+      50% {
+        transform: translate(16px, -18px) rotate(6deg) scale(1.08);
+      }
+      100% {
+        transform: translate(-12px, -30px) rotate(-4deg) scale(1);
+      }
+    }
+
+    @keyframes floatDrift2 {
+      0% {
+        transform: translate(0px, 0px) rotate(8deg) scale(1);
+      }
+      50% {
+        transform: translate(-18px, 14px) rotate(-6deg) scale(1.1);
+      }
+      100% {
+        transform: translate(12px, -22px) rotate(5deg) scale(0.96);
+      }
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1.15); }
     }
 
     .card {
       background: var(--alu-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 24px;
       border-radius: 16px;
       width: 100%;
@@ -42,6 +126,8 @@
       box-shadow:
         0 14px 35px rgba(0, 0, 0, 0.5),
         inset 0 1px 0 rgba(241, 245, 249, 0.2);
+      position: relative;
+      z-index: 1;
     }
 
     .top-bar {
@@ -136,9 +222,34 @@
       color: #4ade80;
       min-height: 20px;
     }
+
+    .fancy-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--alu-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   </style>
 </head>
 <body>
+  <div class="emoji-bg" aria-hidden="true">
+    <div class="glow-orb glow-gold"></div>
+    <div class="glow-orb glow-alu"></div>
+    <span class="bg-emoji e1">💌</span>
+    <span class="bg-emoji e2">✨</span>
+    <span class="bg-emoji e3">🤫</span>
+    <span class="bg-emoji e4">👑</span>
+    <span class="bg-emoji e5">💬</span>
+    <span class="bg-emoji e6">🔥</span>
+    <span class="bg-emoji e7">💫</span>
+    <span class="bg-emoji e8">🎭</span>
+  </div>
+
   <div class="card">
     <div class="top-bar">
       <h2>𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</h2>
@@ -148,11 +259,12 @@
 
     <form id="nglForm">
       <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐀𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐩𝐬𝐞𝐮𝐝𝐨)" required />
-      <input type="email" id="senderEmail" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐞-𝐦𝐚𝐢𝐥" required />
+      <input type="text" id="senderEmailOrCode" placeholder="𝐔𝐧 𝐜𝐨𝐝𝐞 4 𝐜𝐡𝐢𝐟𝐟𝐫𝐞𝐬 𝐨𝐮 𝐯𝐨𝐭𝐫𝐞 𝐆𝐦𝐚𝐢𝐥" required />
       <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
       <button type="submit">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
     </form>
     <div id="status"></div>
+    <footer class="fancy-footer">✦ 𝕸𝖝𝖗 𝕶𝖊𝖛𝖊𝖊 𝖝𝖔𝖋𝖋𝖈 ✦</footer>
   </div>
 
   <script>
@@ -169,7 +281,6 @@
     async function saveToJsonStorage(entry) {
       if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
 
-      // Lire les messages existants (JSONBin renvoie { record: [...] } si c'est un tableau)
       const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
         headers: {
           "X-Master-Key": JSON_STORAGE_KEY
@@ -192,18 +303,31 @@
           "Content-Type": "application/json",
           "X-Master-Key": JSON_STORAGE_KEY
         },
-        body: JSON.stringify(messages)
+        body: JSON.stringify({ messages })
       });
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const contactVal = document.getElementById("senderEmailOrCode").value.trim();
+      const isFourDigitCode = /^\d{4}$/.test(contactVal);
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
+
+      if (!isFourDigitCode && !isEmail) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "𝐄𝐧𝐭𝐫𝐞𝐳 𝐮𝐧 𝐜𝐨𝐝𝐞 à 4 𝐜𝐡𝐢𝐟𝐟𝐫𝐞𝐬 𝐨𝐮 𝐮𝐧𝐞 𝐚𝐝𝐫𝐞𝐬𝐬𝐞 𝐆𝐦𝐚𝐢𝐥 𝐯𝐚𝐥𝐢𝐝𝐞.";
+        return;
+      }
+
       statusEl.style.color = "#cbd5e1";
       statusEl.textContent = "𝐄𝐧𝐯𝐨𝐢 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
 
+      const formattedContact = isFourDigitCode ? `Code : ${contactVal}` : contactVal;
+
       const payload = {
         name: document.getElementById("senderName").value.trim(),
-        email: document.getElementById("senderEmail").value.trim(),
+        email: formattedContact,
         message: document.getElementById("messageText").value.trim(),
         date: new Date().toLocaleString("fr-FR")
       };
@@ -240,4 +364,5 @@
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
-</html>
+      </html>
+      
