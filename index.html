@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGL Box</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input, textarea {
+      background: #0f172a;
+      color: #fff;
+    }
+    button {
+      background: #ec4899;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .secret-link {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: none;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <h2>Voye yon mesaj</h2>
+      <a class="secret-link" href="secret.html">Paj sekrè</a>
+    </div>
+    <p style="color:#cbd5e1; font-size:14px;">Mesaj ou ap rive dirèkteman san w pa wè imèl destinataire a.</p>
+
+    <form id="nglForm">
+      <input type="text" id="senderName" placeholder="Non w (ex: Anonim oswa ti non)" required />
+      <input type="email" id="senderEmail" placeholder="Imèl ou" required />
+      <textarea id="messageText" rows="4" placeholder="Ekri tèks ou isit la..." required></textarea>
+      <button type="submit">Voye mesaj la</button>
+    </form>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("nglForm");
+    const statusEl = document.getElementById("status");
+
+    // Ranplase URL sa a ak endpoint Formspree / Web3Forms oswa API Vercel ou
+    const ENDPOINT_URL = "https://formspree.io/f/YOUR_FORM_ID";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Ap voye...";
+
+      const payload = {
+        name: document.getElementById("senderName").value.trim(),
+        email: document.getElementById("senderEmail").value.trim(),
+        message: document.getElementById("messageText").value.trim()
+      };
+
+      try {
+        const res = await fetch(ENDPOINT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          statusEl.textContent = "Mesaj la ale avèk siksè!";
+          form.reset();
+        } else {
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = "Gen yon pwoblèm ki rive. Eseye ankò.";
+        }
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Erè rezo. Verifye koneksyon w.";
+      }
+    });
+  </script>
+</body>
+                                                           </html>
+                                                           
