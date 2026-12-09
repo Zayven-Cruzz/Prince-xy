@@ -155,31 +155,6 @@
       margin: 8px 0 14px;
     }
 
-    .method-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .method-btn {
-      margin: 0;
-      padding: 9px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #11161f;
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-
-    .method-btn.active {
-      border-color: #facc15;
-      color: #fde047;
-      background: rgba(212, 175, 55, 0.14);
-    }
-
     input, textarea, .primary-btn, .secondary-btn {
       width: 100%;
       margin-top: 11px;
@@ -300,31 +275,17 @@
     </div>
 
     <div class="tabs">
-      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
+      <button type="button" id="tabAccountBtn" class="tab-btn active">𝐊𝐫𝐞𝐲𝐞 𝐊𝐨𝐧𝐭</button>
       <button type="button" id="tabSendBtn" class="tab-btn">𝐕𝐨𝐲𝐞𝐲𝐞 𝐌𝐞𝐬𝐚𝐣</button>
     </div>
 
-    <!-- SEKSYON 1 : KREYASYON KONT PRINCE-XY & LYEN PÈSONÈL -->
+    <!-- SEKSYON 1 : KREYASYON KONT PRINCE-XY (NON + MODPAS SÈLMAN) -->
     <div id="accountSection">
-      <p class="subtitle">𝐊𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐨𝐮 𝐚𝐯𝐞𝐤 𝐧𝐨𝐧 𝐨𝐮, 𝐦𝐨𝐝𝐩𝐚𝐬 𝐨𝐮, 𝐞𝐩𝐢 𝐆𝐦𝐚𝐢𝐥 𝐨𝐮𝐛𝐲𝐞𝐧 𝐧𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧 𝐨𝐮.</p>
-
-      <div class="method-switch">
-        <button type="button" id="useEmailBtn" class="method-btn active">𝐆𝐦𝐚𝐢𝐥</button>
-        <button type="button" id="usePhoneBtn" class="method-btn">𝐍𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧</button>
-      </div>
+      <p class="subtitle">𝐌𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐚𝐤 𝐦𝐨𝐝𝐩𝐚𝐬 𝐨𝐮 𝐬è𝐥𝐦𝐚𝐧 𝐩𝐨𝐮 𝐤𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐨𝐮 𝐚𝐤 𝐥𝐲𝐞𝐧 𝐩è𝐬𝐨𝐧è𝐥 𝐨𝐮.</p>
 
       <form id="registerForm">
         <input type="text" id="princeName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
-        <input type="password" id="princePassword" placeholder="𝐌𝐨𝐝𝐩𝐚𝐬 𝐨𝐮" minlength="6" required />
-
-        <div id="emailFieldWrap">
-          <input type="email" id="princeEmail" placeholder="𝐀𝐝𝐫𝐞𝐬𝐬𝐞 𝐆𝐦𝐚𝐢𝐥 𝐨𝐮" required />
-        </div>
-
-        <div id="phoneFieldWrap" class="hidden">
-          <input type="tel" id="princePhone" placeholder="𝐍𝐢𝐦𝐞𝐰𝐨 𝐭𝐞𝐥𝐞𝐟ò𝐧 𝐨𝐮 (𝐞𝐱. : +𝟓𝟎𝟗𝟑𝐱𝐱𝐱𝐱𝐱𝐱𝐱)" />
-        </div>
-
+        <input type="password" id="princePassword" placeholder="𝐌𝐨𝐝𝐩𝐚𝐬 𝐨𝐮" minlength="4" required />
         <button type="submit" class="primary-btn" id="createAccountBtn">𝐊𝐫𝐞𝐲𝐞 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</button>
       </form>
 
@@ -337,14 +298,13 @@
       </div>
     </div>
 
-    <!-- SEKSYON 2 : VWAYE MESAJ SOU LYEN PRINCE-XY (ANONIM OSWA AVÈK NON) -->
+    <!-- SEKSYON 2 : VWAYE MESAJ ANONIM OSWA AVÈK NON -->
     <div id="sendSection" class="hidden">
-      <p class="subtitle">𝐕𝐨𝐲𝐞𝐲𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐛𝐚𝐲 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐥𝐚. 𝐎𝐮 𝐦è𝐭 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐨𝐮𝐛𝐲𝐞𝐧 𝐥è𝐬𝐞 𝐥 𝐯𝐢𝐝 𝐩𝐨𝐮 𝐥 𝐚𝐧𝐨𝐧𝐢𝐦.</p>
+      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐫𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐚𝐧𝐨𝐧𝐢𝐦 𝐨𝐮𝐛𝐲𝐞𝐧 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐚𝐧𝐯𝐚𝐧 𝐨𝐮 𝐯𝐨𝐲𝐞 𝐥.</p>
 
       <form id="nglForm">
-        <input type="text" id="targetOwner" placeholder="𝐈𝐃 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚" required />
+        <input type="hidden" id="targetOwner" value="prince-xy-default" />
         <input type="text" id="senderName" placeholder="𝐍𝐨𝐧 𝐨𝐮 (𝐨𝐩𝐬𝐲𝐨𝐧è𝐥 — 𝐥è𝐬𝐞 𝐯𝐢𝐝 𝐩𝐨𝐮 𝐀𝐧𝐨𝐧𝐢𝐦)" />
-        <input type="email" id="senderEmail" placeholder="𝐈𝐦è𝐥 𝐨𝐮 (𝐨𝐩𝐬𝐲𝐨𝐧è𝐥)" />
         <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
         <button type="submit" class="primary-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
       </form>
@@ -363,7 +323,6 @@
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let authMethod = "email";
     let currentOwnerId = null;
 
     const statusEl = document.getElementById("status");
@@ -371,13 +330,7 @@
     const tabSendBtn = document.getElementById("tabSendBtn");
     const accountSection = document.getElementById("accountSection");
     const sendSection = document.getElementById("sendSection");
-
-    const useEmailBtn = document.getElementById("useEmailBtn");
-    const usePhoneBtn = document.getElementById("usePhoneBtn");
-    const emailFieldWrap = document.getElementById("emailFieldWrap");
-    const phoneFieldWrap = document.getElementById("phoneFieldWrap");
-    const princeEmailInput = document.getElementById("princeEmail");
-    const princePhoneInput = document.getElementById("princePhone");
+    const sendSubtitle = document.getElementById("sendSubtitle");
 
     const registerForm = document.getElementById("registerForm");
     const userDashboard = document.getElementById("userDashboard");
@@ -400,31 +353,22 @@
         tabSendBtn.classList.remove("active");
         accountSection.classList.remove("hidden");
         sendSection.classList.add("hidden");
+      } else {
+        tabSendBtn.classList.add("active");
+        tabAccountBtn.classList.remove("active");
+        sendSection.classList.remove("hidden");
+        accountSection.classList.add("hidden");
       }
     }
 
     tabAccountBtn.addEventListener("click", () => switchMainTab("account"));
     tabSendBtn.addEventListener("click", () => switchMainTab("send"));
 
-    useEmailBtn.addEventListener("click", () => {
-      authMethod = "email";
-      useEmailBtn.classList.add("active");
-      usePhoneBtn.classList.remove("active");
-      emailFieldWrap.classList.remove("hidden");
-      phoneFieldWrap.classList.add("hidden");
-      princeEmailInput.required = true;
-      princePhoneInput.required = false;
-    });
-
-    usePhoneBtn.addEventListener("click", () => {
-      authMethod = "phone";
-      usePhoneBtn.classList.add("active");
-      useEmailBtn.classList.remove("active");
-      phoneFieldWrap.classList.remove("hidden");
-      emailFieldWrap.classList.add("hidden");
-      princePhoneInput.required = true;
-      princeEmailInput.required = false;
-    });
+    function makeOwnerSlug(name, password) {
+      const cleanName = name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "prince";
+      const hashPart = btoa(unescape(encodeURIComponent(`${name}:${password}`))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8);
+      return `${cleanName}_${hashPart}`;
+    }
 
     function buildPersonalLink(ownerId) {
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -439,38 +383,17 @@
       loadPrivateMessages(ownerId);
     }
 
-    // Kreyasyon kont Prince-XY san kòd 4 chif
-    registerForm.addEventListener("submit", async (e) => {
+    // Kreyasyon kont ak Non + Modpas sèlman
+    registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("princeName").value.trim();
       const password = document.getElementById("princePassword").value;
-      const email = princeEmailInput.value.trim();
-      const phone = princePhoneInput.value.trim();
+      if (!name || !password) return;
 
-      setStatus("𝐊𝐫𝐞𝐲𝐚𝐬𝐲𝐨𝐧 𝐤𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐚𝐧 𝐤𝐨𝐮...");
-
-      if (authMethod === "email") {
-        const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { prince_name: name }
-          }
-        });
-
-        if (error) {
-          setStatus(`𝐄𝐫è : ${error.message}`, "#f87171");
-          return;
-        }
-
-        const ownerId = data.user?.id || btoa(unescape(encodeURIComponent(email))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 14);
-        setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐨𝐮 𝐚.");
-        showDashboard(ownerId, name);
-      } else {
-        const cleanId = "tel_" + phone.replace(/[^0-9]/g, "");
-        setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 𝐚𝐯è𝐤 𝐧𝐢𝐦𝐞𝐰𝐨 𝐚 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐨𝐮 𝐚.");
-        showDashboard(cleanId, `${name} (${phone})`);
-      }
+      const ownerId = makeOwnerSlug(name, password);
+      localStorage.setItem("prince_xy_session", JSON.stringify({ ownerId, name }));
+      setStatus("𝐊𝐨𝐧𝐭 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐤𝐫𝐞𝐲𝐞 ! 𝐌𝐞𝐧 𝐥𝐲𝐞𝐧 𝐩è𝐬𝐨𝐧è𝐥 𝐨𝐮 𝐚.");
+      showDashboard(ownerId, name);
     });
 
     copyLinkBtn.addEventListener("click", async () => {
@@ -490,7 +413,7 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        privateInbox.innerHTML = `<div class="msg-item">𝐄𝐧𝐟ò𝐦𝐚𝐬𝐲𝐨𝐧 : 𝐊𝐨𝐧𝐟𝐢𝐠𝐢𝐫𝐞 𝐭𝐚𝐛 <code>prince_messages</code> 𝐚𝐤 𝐑𝐋𝐒 𝐬𝐨𝐮 𝐒𝐮𝐩𝐚𝐛𝐚𝐬𝐞.</div>`;
+        privateInbox.innerHTML = `<div class="msg-item">𝐄𝐧𝐟ò𝐦𝐚𝐬𝐲𝐨𝐧 : 𝐊𝐨𝐧𝐟𝐢𝐠𝐢𝐫𝐞 𝐭𝐚𝐛 <code>prince_messages</code> 𝐬𝐨𝐮 𝐒𝐮𝐩𝐚𝐛𝐚𝐬𝐞.</div>`;
         return;
       }
 
@@ -514,21 +437,19 @@
       if (currentOwnerId) loadPrivateMessages(currentOwnerId);
     });
 
-    // Vwaye mesaj sou lyen an : voye kopi nan Gmail ou (Formspree) + sove pou mèt lyen an sèlman (Supabase)
+    // Vwaye mesaj sou lyen an : voye kopi nan Gmail ou (Formspree) + sove pou mèt lyen an (Supabase)
     nglForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("𝐄𝐧𝐯𝐨𝐢 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚 𝐚𝐧 𝐤𝐨𝐮...", "#e2e8f0");
 
-      const ownerId = targetOwnerInput.value.trim();
+      const ownerId = targetOwnerInput.value.trim() || "prince-xy-default";
       const rawName = document.getElementById("senderName").value.trim();
       const senderName = rawName ? rawName : "𝐀𝐧𝐨𝐧𝐢𝐦";
-      const senderEmail = document.getElementById("senderEmail").value.trim();
       const messageText = document.getElementById("messageText").value.trim();
 
       const payload = {
         owner_id: ownerId,
         name: senderName,
-        email: senderEmail || "Non fourni",
         message: messageText,
         date: new Date().toLocaleString("fr-FR")
       };
@@ -547,7 +468,7 @@
           {
             owner_id: ownerId,
             sender_name: senderName,
-            sender_email: senderEmail || null,
+            sender_email: null,
             message: messageText
           }
         ]);
@@ -555,7 +476,9 @@
         if (res.ok) {
           setStatus("𝐌𝐞𝐬𝐚𝐣 𝐥𝐚 𝐯𝐨𝐲𝐞 𝐚𝐯è𝐤 𝐬𝐮𝐤𝐬è !");
           nglForm.reset();
-          if (ownerId) targetOwnerInput.value = ownerId;
+          if (currentOwnerId === ownerId) {
+            loadPrivateMessages(ownerId);
+          }
         } else {
           setStatus("𝐄𝐫è 𝐩𝐚𝐧𝐝𝐚𝐧 𝐯𝐨𝐲𝐞 𝐦𝐞𝐬𝐚𝐣 𝐥𝐚.", "#f87171");
         }
@@ -564,12 +487,23 @@
       }
     });
 
-    // Si yon moun ouvri lyen pèsonèl la (?prince=...)
+    // Si yon moun klike sou lyen pèsonèl la (?prince=...)
     const params = new URLSearchParams(window.location.search);
     const princeParam = params.get("prince");
     if (princeParam) {
       targetOwnerInput.value = princeParam;
+      sendSubtitle.textContent = "É𝐜𝐫𝐢𝐫𝐞 𝐨𝐧 𝐦𝐞𝐬𝐚𝐣 𝐚𝐧𝐨𝐧𝐢𝐦 𝐨𝐮𝐛𝐲𝐞𝐧 𝐦𝐞𝐭𝐞 𝐧𝐨𝐧 𝐨𝐮 𝐩𝐨𝐮 𝐦è𝐭 𝐥𝐲𝐞𝐧 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐥𝐚.";
       switchMainTab("send");
+    } else {
+      const savedSession = localStorage.getItem("prince_xy_session");
+      if (savedSession) {
+        try {
+          const parsed = JSON.parse(savedSession);
+          if (parsed?.ownerId) {
+            showDashboard(parsed.ownerId, parsed.name || "𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘");
+          }
+        } catch (_) {}
+      }
     }
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
