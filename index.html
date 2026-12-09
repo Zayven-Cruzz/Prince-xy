@@ -210,11 +210,11 @@
       font-size: 14px;
       color: var(--gold-bright);
       min-height: 20px;
+      word-break: break-word;
     }
   </style>
-</head>
-<body>
-  <div class="bg-image"></div>
+</head
+    <div class="bg-image"></div>
   <div class="bg-animation">
     <div class="orb orb-gold"></div>
     <div class="orb orb-alu"></div>
@@ -239,17 +239,16 @@
     const form = document.getElementById("nglForm");
     const statusEl = document.getElementById("status");
 
-    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
+    // 1. Point de terminaison e-mail (Formspree)
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
-    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
+    // 2. Endpoint JSON / Storage (JSONBin.io)
     const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/6b18d45e9ae09061bba1afc0";
     const JSON_STORAGE_KEY = "$2a$10$k4dDx7azmHZ6n6pMbpQBDe2YP2R7Ge6VIezX32oNNTd2S/fu1Hj3.";
 
     async function saveToJsonStorage(entry) {
       if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
 
-      // Lire les messages existants (JSONBin renvoie { record: [...] } si c'est un tableau)
       const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
         headers: {
           "X-Master-Key": JSON_STORAGE_KEY
@@ -266,14 +265,18 @@
 
       messages.push(entry);
 
-      await fetch(JSON_STORAGE_URL, {
+      const putRes = await fetch(JSON_STORAGE_URL, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           "X-Master-Key": JSON_STORAGE_KEY
         },
-        body: JSON.stringify(messages)
+        body: JSON.stringify({ messages })
       });
+
+      if (!putRes.ok) {
+        throw new Error(`JSONBin ${putRes.status}`);
+      }
     }
 
     form.addEventListener("submit", async (e) => {
@@ -298,19 +301,25 @@
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          try {
-            await saveToJsonStorage(payload);
-          } catch (storageErr) {
-            console.warn("Erreur stockage JSON :", storageErr);
-          }
+        let savedToBin = false;
+        try {
+          await saveToJsonStorage(payload);
+          savedToBin = true;
+        } catch (storageErr) {
+          console.warn("Erreur stockage JSON :", storageErr);
+        }
 
+        if (res.ok) {
           statusEl.style.color = "#f5d061";
-          statusEl.textContent = "Message envoyé avec succès !";
+          statusEl.textContent = savedToBin
+            ? "Message envoyé avec succès !"
+            : "Message envoyé (stockage JSON non mis à jour).";
           form.reset();
         } else {
+          const errData = await res.json().catch(() => ({}));
+          const detail = errData.error || errData.errors?.[0]?.message || "Veuillez réessayer.";
           statusEl.style.color = "#f87171";
-          statusEl.textContent = "Une erreur s'est produite. Veuillez réessayer.";
+          statusEl.textContent = `Erreur (${res.status}) : ${detail}`;
         }
       } catch (err) {
         statusEl.style.color = "#f87171";
