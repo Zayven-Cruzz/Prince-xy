@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Arrière-plan animé avec plusieurs emojis + lueurs or & aluminium */
     .emoji-bg {
       position: fixed;
       inset: 0;
@@ -86,27 +85,15 @@
     .e8 { bottom: 8%; left: 46%; font-size: 26px; animation: floatDrift1 7.8s ease-in-out infinite alternate; }
 
     @keyframes floatDrift1 {
-      0% {
-        transform: translate(0px, 0px) rotate(-8deg) scale(0.95);
-      }
-      50% {
-        transform: translate(16px, -18px) rotate(6deg) scale(1.08);
-      }
-      100% {
-        transform: translate(-12px, -30px) rotate(-4deg) scale(1);
-      }
+      0% { transform: translate(0px, 0px) rotate(-8deg) scale(0.95); }
+      50% { transform: translate(16px, -18px) rotate(6deg) scale(1.08); }
+      100% { transform: translate(-12px, -30px) rotate(-4deg) scale(1); }
     }
 
     @keyframes floatDrift2 {
-      0% {
-        transform: translate(0px, 0px) rotate(8deg) scale(1);
-      }
-      50% {
-        transform: translate(-18px, 14px) rotate(-6deg) scale(1.1);
-      }
-      100% {
-        transform: translate(12px, -22px) rotate(5deg) scale(0.96);
-      }
+      0% { transform: translate(0px, 0px) rotate(8deg) scale(1); }
+      50% { transform: translate(-18px, 14px) rotate(-6deg) scale(1.1); }
+      100% { transform: translate(12px, -22px) rotate(5deg) scale(0.96); }
     }
 
     @keyframes pulseOrb {
@@ -271,15 +258,15 @@
     const form = document.getElementById("nglForm");
     const statusEl = document.getElementById("status");
 
-    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
+    // 1. Point de terminaison e-mail (Formspree)
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
-    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
+    // 2. Endpoint JSON / Storage (JSONBin.io)
     const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/6b18d45e9ae09061bba1afc0";
     const JSON_STORAGE_KEY = "$2a$10$k4dDx7azmHZ6n6pMbpQBDe2YP2R7Ge6VIezX32oNNTd2S/fu1Hj3.";
 
     async function saveToJsonStorage(entry) {
-      if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
+      if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return false;
 
       const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
         headers: {
@@ -297,7 +284,7 @@
 
       messages.push(entry);
 
-      await fetch(JSON_STORAGE_URL, {
+      const putRes = await fetch(JSON_STORAGE_URL, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -305,6 +292,8 @@
         },
         body: JSON.stringify({ messages })
       });
+
+      return putRes.ok;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -323,14 +312,32 @@
       statusEl.style.color = "#cbd5e1";
       statusEl.textContent = "𝐄𝐧𝐯𝐨𝐢 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
 
-      const formattedContact = isFourDigitCode ? `Code : ${contactVal}` : contactVal;
+      const displayContact = isFourDigitCode ? `Code : ${contactVal}` : contactVal;
+      const formspreeEmail = isFourDigitCode ? `code${contactVal}@anonyme.local` : contactVal;
 
-      const payload = {
+      const storedPayload = {
         name: document.getElementById("senderName").value.trim(),
-        email: formattedContact,
+        email: displayContact,
         message: document.getElementById("messageText").value.trim(),
         date: new Date().toLocaleString("fr-FR")
       };
+
+      const emailPayload = {
+        name: storedPayload.name,
+        email: formspreeEmail,
+        contact: displayContact,
+        message: isFourDigitCode
+          ? `[${displayContact}]\n${storedPayload.message}`
+          : storedPayload.message,
+        date: storedPayload.date
+      };
+
+      let savedJson = false;
+      try {
+        savedJson = await saveToJsonStorage(storedPayload);
+      } catch (storageErr) {
+        console.warn("Erreur stockage JSON :", storageErr);
+      }
 
       try {
         const res = await fetch(EMAIL_ENDPOINT, {
@@ -339,30 +346,31 @@
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(emailPayload)
         });
 
-        if (res.ok) {
-          try {
-            await saveToJsonStorage(payload);
-          } catch (storageErr) {
-            console.warn("Erreur stockage JSON :", storageErr);
-          }
-
+        if (res.ok || savedJson) {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯𝐞𝐜 𝐬𝐮𝐜𝐜è𝐬 !";
+          form.reset();
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          const detail = errData.error || errData.errors?.[0]?.message || "𝐕𝐞𝐮𝐢𝐥𝐥𝐞𝐳 𝐫é𝐞𝐬𝐬𝐚𝐲𝐞𝐫.";
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = `𝐄𝐫𝐫𝐞𝐮𝐫 (${res.status}) : ${detail}`;
+        }
+      } catch (err) {
+        if (savedJson) {
           statusEl.style.color = "#4ade80";
           statusEl.textContent = "𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯𝐞𝐜 𝐬𝐮𝐜𝐜è𝐬 !";
           form.reset();
         } else {
           statusEl.style.color = "#f87171";
-          statusEl.textContent = "𝐔𝐧𝐞 𝐞𝐫𝐫𝐞𝐮𝐫 𝐬'𝐞𝐬𝐭 𝐩𝐫𝐨𝐝𝐮𝐢𝐭𝐞. 𝐕𝐞𝐮𝐢𝐥𝐥𝐞𝐳 𝐫é𝐞𝐬𝐬𝐚𝐲𝐞𝐫.";
+          statusEl.textContent = "𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮. 𝐕é𝐫𝐢𝐟𝐢𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧.";
         }
-      } catch (err) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮. 𝐕é𝐫𝐢𝐟𝐢𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧.";
       }
     });
   </script>
   <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
-      </html>
-      
+</html>
