@@ -3,488 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 • 𝐁𝐨î𝐭𝐞 𝐍𝐆𝐋</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+  <title>Boîte NGL</title>
   <style>
-    :root {
-      --gold-1: #fff3b0;
-      --gold-2: #eab308;
-      --gold-3: #b4860b;
-      --alu-1: #f1f5f9;
-      --alu-2: #94a3b8;
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(148, 163, 184, 0.18), transparent 45%),
-        linear-gradient(135deg, #0b0e14 0%, #1a202c 50%, #0f131b 100%);
-      color: var(--alu-1);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 18px;
-      overflow-x: hidden;
-      position: relative;
+      padding: 16px;
     }
-
-    .funny-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .floater {
-      position: absolute;
-      bottom: -70px;
-      font-size: 28px;
-      opacity: 0.42;
-      filter: drop-shadow(0 6px 12px rgba(234, 179, 8, 0.28));
-      animation: floatFunny linear infinite;
-    }
-
-    .floater:nth-child(1) { left: 7%;  animation-duration: 12s; animation-delay: 0s;   font-size: 32px; }
-    .floater:nth-child(2) { left: 21%; animation-duration: 15s; animation-delay: 2s;   font-size: 24px; }
-    .floater:nth-child(3) { left: 36%; animation-duration: 13s; animation-delay: 4s;   font-size: 34px; }
-    .floater:nth-child(4) { left: 52%; animation-duration: 17s; animation-delay: 1s;   font-size: 26px; }
-    .floater:nth-child(5) { left: 68%; animation-duration: 11s; animation-delay: 3s;   font-size: 32px; }
-    .floater:nth-child(6) { left: 82%; animation-duration: 14s; animation-delay: 5s;   font-size: 28px; }
-    .floater:nth-child(7) { left: 14%; animation-duration: 13s; animation-delay: 6s;   font-size: 30px; }
-    .floater:nth-child(8) { left: 90%; animation-duration: 12s; animation-delay: 7s;   font-size: 25px; }
-
-    @keyframes floatFunny {
-      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.52; }
-      50% { transform: translateY(-50vh) rotate(20deg) scale(1.12); }
-      75% { transform: translateY(-78vh) rotate(-16deg) scale(1.04); }
-      100% { transform: translateY(-115vh) rotate(32deg) scale(0.9); opacity: 0; }
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 16px;
       width: 100%;
-      max-width: 455px;
-      padding: 26px 24px;
-      border-radius: 24px;
-      background: linear-gradient(155deg, rgba(44, 52, 66, 0.94), rgba(16, 20, 28, 0.98));
-      border: 1.5px solid rgba(234, 179, 8, 0.55);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 8px;
     }
-
     h2 {
       margin: 0;
-      font-family: 'Cinzel Decorative', cursive;
-      font-size: 18px;
-      font-weight: 900;
-      background: linear-gradient(90deg, var(--alu-1) 0%, var(--gold-1) 48%, var(--gold-2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 22px;
     }
-
     .secret-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-1);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(234, 179, 8, 0.15);
-      border: 1px solid rgba(234, 179, 8, 0.45);
-      white-space: nowrap;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin: 16px 0 14px;
-      padding: 5px;
-      border-radius: 14px;
-      background: rgba(11, 14, 20, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .tab-btn {
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--alu-2);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 55%, var(--gold-1) 100%);
-      color: #0f131b;
-    }
-
-    .subtitle {
-      margin: 6px 0 14px;
       font-size: 13px;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    input, textarea {
-      width: 100%;
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.34);
-      background: linear-gradient(180deg, #10151e 0%, #181f2c 100%);
-      color: var(--alu-1);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-    }
-
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .password-wrap input {
-      margin-top: 0;
-      padding-right: 44px;
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: var(--gold-1);
-      font-size: 17px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .primary-btn, .direct-go-btn {
-      display: block;
-      text-align: center;
+      color: #94a3b8;
       text-decoration: none;
+    }
+    .secret-link:hover {
+      color: #f8fafc;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+    input, textarea, button {
       width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 15px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    input, textarea {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    button {
+      background: #ec4899;
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
       margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-1);
-      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
-      color: #0f131b;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
     }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 16px 0 12px;
-      color: var(--alu-2);
-      font-size: 12px;
-      text-transform: uppercase;
+    button:hover {
+      opacity: 0.92;
     }
-
-    .divider::before, .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(148, 163, 184, 0.25);
-    }
-
-    .google-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(226, 232, 240, 0.45);
-      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-      color: #0f172a;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .hidden { display: none; }
-
     #status {
       margin-top: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      color: var(--gold-1);
-      min-height: 20px;
-    }
-
-    #manualRedirectBox {
-      margin-top: 12px;
+      font-size: 14px;
+      color: #4ade80;
     }
   </style>
 </head>
 <body>
-  <div class="funny-bg" aria-hidden="true">
-    <span class="floater">🤫</span>
-    <span class="floater">💌</span>
-    <span class="floater">👀</span>
-    <span class="floater">👻</span>
-    <span class="floater">✨</span>
-    <span class="floater">🕊️</span>
-    <span class="floater">🤭</span>
-    <span class="floater">💫</span>
-  </div>
-
   <div class="card">
     <div class="top-bar">
-      <h2>𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘</h2>
-      <a class="secret-link" href="secret.html">𝐏𝐚𝐠𝐞 𝐬𝐞𝐜𝐫è𝐭𝐞</a>
+      <h2>Envoyer un message</h2>
+      <a class="secret-link" href="secret.html">Page secrète</a>
     </div>
+    <p class="subtitle">Votre message sera envoyé directement sans que vous voyiez l'adresse e-mail du destinataire.</p>
 
-    <div class="tabs">
-      <button type="button" id="tabSignupBtn" class="tab-btn active">𝐂𝐫é𝐞𝐫 𝐜𝐨𝐦𝐩𝐭𝐞</button>
-      <button type="button" id="tabLoginBtn" class="tab-btn">𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫</button>
-      <button type="button" id="tabSendBtn" class="tab-btn">𝐌𝐞𝐬𝐬𝐚𝐠𝐞</button>
-    </div>
-
-    <!-- 1. CRÉATION DE COMPTE -->
-    <div id="signupSection">
-      <p class="subtitle">𝐂𝐫é𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐜𝐨𝐦𝐩𝐭𝐞 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐞𝐭 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞, 𝐨𝐮 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐳-𝐯𝐨𝐮𝐬 𝐯𝐢𝐚 𝐆𝐨𝐨𝐠𝐥𝐞.</p>
-
-      <form id="registerForm">
-        <input type="text" id="signupName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐞𝐱. : 𝐏𝐫𝐢𝐧𝐜𝐞-𝐗𝐘)" required />
-        <div class="password-wrap">
-          <input type="password" id="signupPassword" placeholder="𝐂𝐡𝐨𝐢𝐬𝐢𝐫 𝐮𝐧 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" required />
-          <button type="button" class="eye-btn" id="toggleSignupEye" aria-label="Afficher ou masquer">👁️</button>
-        </div>
-        <button type="submit" class="primary-btn">𝐂𝐫é𝐞𝐫 𝐦𝐨𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
-      </form>
-
-      <div class="divider">𝐨𝐮</div>
-
-      <button type="button" class="google-btn" id="googleAuthBtnSignup">
-        <span>G</span>
-        <span>𝐂𝐨𝐧𝐭𝐢𝐧𝐮𝐞𝐫 𝐚𝐯𝐞𝐜 𝐆𝐨𝐨𝐠𝐥𝐞</span>
-      </button>
-    </div>
-
-    <!-- 2. CONNEXION COMPTE EXISTANT -->
-    <div id="loginSection" class="hidden">
-      <p class="subtitle">𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐳-𝐯𝐨𝐮𝐬 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐞𝐭 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞 𝐨𝐮 𝐯𝐢𝐚 𝐆𝐨𝐨𝐠𝐥𝐞.</p>
-
-      <form id="loginForm">
-        <input type="text" id="loginName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐝𝐞 𝐜𝐨𝐦𝐩𝐭𝐞" required />
-        <div class="password-wrap">
-          <input type="password" id="loginPassword" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐦𝐨𝐭 𝐝𝐞 𝐩𝐚𝐬𝐬𝐞" required />
-          <button type="button" class="eye-btn" id="toggleLoginEye" aria-label="Afficher ou masquer">👁️</button>
-        </div>
-        <button type="submit" class="primary-btn">𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫 à 𝐦𝐨𝐧 𝐜𝐨𝐦𝐩𝐭𝐞</button>
-      </form>
-
-      <div class="divider">𝐨𝐮</div>
-
-      <button type="button" class="google-btn" id="googleAuthBtnLogin">
-        <span>G</span>
-        <span>𝐒𝐞 𝐜𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐫 𝐚𝐯𝐞𝐜 𝐆𝐨𝐨𝐠𝐥𝐞</span>
-      </button>
-    </div>
-
-    <!-- 3. ENVOI DE MESSAGE -->
-    <div id="sendSection" class="hidden">
-      <p class="subtitle" id="sendSubtitle">É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐦𝐞𝐭𝐭𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐚𝐯𝐚𝐧𝐭 𝐝'𝐞𝐧𝐯𝐨𝐲𝐞𝐫.</p>
-
-      <form id="nglForm">
-        <input type="hidden" id="targetOwner" value="prince-xy-default" />
-        <input type="text" id="senderName" placeholder="𝐕𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 (𝐥𝐚𝐢𝐬𝐬𝐞𝐳 𝐯𝐢𝐝𝐞 𝐩𝐨𝐮𝐫 𝐀𝐧𝐨𝐧𝐲𝐦𝐞)" />
-        <textarea id="messageText" rows="4" placeholder="É𝐜𝐫𝐢𝐯𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐢𝐜𝐢..." required></textarea>
-        <button type="submit" class="primary-btn">𝐄𝐧𝐯𝐨𝐲𝐞𝐫 𝐥𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞</button>
-      </form>
-    </div>
-
+    <form id="nglForm">
+      <input type="text" id="senderName" placeholder="Votre nom (ex. : Anonyme ou pseudo)" required />
+      <input type="email" id="senderEmail" placeholder="Votre adresse e-mail" required />
+      <textarea id="messageText" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+      <button type="submit">Envoyer le message</button>
+    </form>
     <div id="status"></div>
-    <div id="manualRedirectBox" class="hidden">
-      <a id="manualRedirectLink" href="newuser.html" class="direct-go-btn">𝐀𝐥𝐥𝐞𝐫 𝐬𝐮𝐫 𝐧𝐞𝐰𝐮𝐬𝐞𝐫.𝐡𝐭𝐦𝐥 𝐦𝐚𝐢𝐧𝐭𝐞𝐧𝐚𝐧𝐭 →</a>
-    </div>
   </div>
 
   <script>
-    const SUPABASE_URL = "https://gpaqbtlurgvnuhfuhwoy.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_NAGhH9rhtUkhMGZqtRSbWA_R5Cy2Oll";
+    const form = document.getElementById("nglForm");
+    const statusEl = document.getElementById("status");
+
+    // 1. Point de terminaison e-mail (Formspree / Web3Forms)
     const EMAIL_ENDPOINT = "https://formspree.io/f/mgayowbw";
 
-    let sb = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === "function") {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // 2. Endpoint JSON / Storage (ex. : JSONBin.io)
+    const JSON_STORAGE_URL = "https://api.jsonbin.io/v3/b/6b18d45e9ae09061bba1afc0";
+    const JSON_STORAGE_KEY = "$2a$10$k4dDx7azmHZ6n6pMbpQBDe2YP2R7Ge6VIezX32oNNTd2S/fu1Hj3.";
+
+    async function saveToJsonStorage(entry) {
+      if (!JSON_STORAGE_URL || JSON_STORAGE_URL.includes("YOUR_BIN_ID")) return;
+
+      // Lire les messages existants (JSONBin renvoie { record: [...] } si c'est un tableau)
+      const getRes = await fetch(`${JSON_STORAGE_URL}/latest`, {
+        headers: {
+          "X-Master-Key": JSON_STORAGE_KEY
+        }
+      });
+
+      let messages = [];
+      if (getRes.ok) {
+        const data = await getRes.json();
+        messages = Array.isArray(data.record)
+          ? data.record
+          : (Array.isArray(data.record?.messages) ? data.record.messages : []);
       }
-    } catch (_) {}
 
-    const statusEl = document.getElementById("status");
-    const manualRedirectBox = document.getElementById("manualRedirectBox");
-    const manualRedirectLink = document.getElementById("manualRedirectLink");
+      messages.push(entry);
 
-    const tabSignupBtn = document.getElementById("tabSignupBtn");
-    const tabLoginBtn = document.getElementById("tabLoginBtn");
-    const tabSendBtn = document.getElementById("tabSendBtn");
-
-    const signupSection = document.getElementById("signupSection");
-    const loginSection = document.getElementById("loginSection");
-    const sendSection = document.getElementById("sendSection");
-    const sendSubtitle = document.getElementById("sendSubtitle");
-
-    const registerForm = document.getElementById("registerForm");
-    const loginForm = document.getElementById("loginForm");
-    const nglForm = document.getElementById("nglForm");
-    const targetOwnerInput = document.getElementById("targetOwner");
-
-    const signupPasswordInput = document.getElementById("signupPassword");
-    const loginPasswordInput = document.getElementById("loginPassword");
-    const toggleSignupEye = document.getElementById("toggleSignupEye");
-    const toggleLoginEye = document.getElementById("toggleLoginEye");
-
-    const googleAuthBtnSignup = document.getElementById("googleAuthBtnSignup");
-    const googleAuthBtnLogin = document.getElementById("googleAuthBtnLogin");
-
-    function setStatus(msg, color = "#fff3b0") {
-      statusEl.style.color = color;
-      statusEl.textContent = msg;
-    }
-
-    function switchTab(tab) {
-      tabSignupBtn.classList.toggle("active", tab === "signup");
-      tabLoginBtn.classList.toggle("active", tab === "login");
-      tabSendBtn.classList.toggle("active", tab === "send");
-
-      signupSection.classList.toggle("hidden", tab !== "signup");
-      loginSection.classList.toggle("hidden", tab !== "login");
-      sendSection.classList.toggle("hidden", tab !== "send");
-      setStatus("");
-      manualRedirectBox.classList.add("hidden");
-    }
-
-    tabSignupBtn.addEventListener("click", () => switchTab("signup"));
-    tabLoginBtn.addEventListener("click", () => switchTab("login"));
-    tabSendBtn.addEventListener("click", () => switchTab("send"));
-
-    function setupEyeToggle(btn, input) {
-      btn.addEventListener("click", () => {
-        const isPass = input.type === "password";
-        input.type = isPass ? "text" : "password";
-        btn.textContent = isPass ? "🙈" : "👁️";
+      await fetch(JSON_STORAGE_URL, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": JSON_STORAGE_KEY
+        },
+        body: JSON.stringify(messages)
       });
     }
 
-    setupEyeToggle(toggleSignupEye, signupPasswordInput);
-    setupEyeToggle(toggleLoginEye, loginPasswordInput);
-
-    function makeOwnerId(name, password) {
-      const cleanName = name.trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "prince";
-      const hashPart = btoa(unescape(encodeURIComponent(`${name.trim()}:${password}`)))
-        .replace(/[^a-zA-Z0-9]/g, "")
-        .slice(0, 8);
-      return `${cleanName}_${hashPart}`;
-    }
-
-    function goToNewUserPage(ownerId, name) {
-      const targetUrl = `newuser.html?owner=${encodeURIComponent(ownerId)}&name=${encodeURIComponent(name)}`;
-      try {
-        localStorage.setItem("prince_xy_session", JSON.stringify({ ownerId, name }));
-      } catch (_) {}
-      try {
-        sessionStorage.setItem("prince_xy_session", JSON.stringify({ ownerId, name }));
-      } catch (_) {}
-
-      manualRedirectLink.href = targetUrl;
-      manualRedirectBox.classList.remove("hidden");
-      setStatus("𝐂𝐨𝐦𝐩𝐭𝐞 𝐩𝐫ê𝐭 ! 𝐑𝐞𝐝𝐢𝐫𝐞𝐜𝐭𝐢𝐨𝐧 𝐯𝐞𝐫𝐬 𝐧𝐞𝐰𝐮𝐬𝐞𝐫.𝐡𝐭𝐦𝐥...");
-
-      try {
-        window.location.assign(targetUrl);
-      } catch (_) {
-        window.location.href = targetUrl;
-      }
-    }
-
-    registerForm.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("signupName").value.trim();
-      const password = signupPasswordInput.value;
-      if (!name || !password) return;
-
-      const ownerId = makeOwnerId(name, password);
-      goToNewUserPage(ownerId, name);
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("loginName").value.trim();
-      const password = loginPasswordInput.value;
-      if (!name || !password) return;
-
-      const ownerId = makeOwnerId(name, password);
-      goToNewUserPage(ownerId, name);
-    });
-
-    async function signInWithGoogle() {
-      if (!sb) {
-        setStatus("𝐒𝐮𝐩𝐚𝐛𝐚𝐬𝐞 𝐧'𝐞𝐬𝐭 𝐩𝐚𝐬 𝐜𝐡𝐚𝐫𝐠é.", "#f87171");
-        return;
-      }
-      setStatus("𝐂𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧 𝐯𝐢𝐚 𝐆𝐨𝐨𝐠𝐥𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...");
-      const redirectUrl = `${window.location.origin}${window.location.pathname.replace("index.html", "newuser.html")}`;
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: redirectUrl }
-      });
-      if (error) {
-        setStatus(`𝐄𝐫𝐫𝐞𝐮𝐫 𝐆𝐨𝐨𝐠𝐥𝐞 : ${error.message}`, "#f87171");
-      }
-    }
-
-    googleAuthBtnSignup.addEventListener("click", signInWithGoogle);
-    googleAuthBtnLogin.addEventListener("click", signInWithGoogle);
-
-    nglForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      setStatus("𝐄𝐧𝐯𝐨𝐢 𝐝𝐮 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...");
-
-      const ownerId = targetOwnerInput.value.trim() || "prince-xy-default";
-      const rawName = document.getElementById("senderName").value.trim();
-      const senderName = rawName ? rawName : "𝐀𝐧𝐨𝐧𝐲𝐦𝐞";
-      const messageText = document.getElementById("messageText").value.trim();
+      statusEl.style.color = "#cbd5e1";
+      statusEl.textContent = "Envoi en cours...";
 
       const payload = {
-        owner_id: ownerId,
-        name: senderName,
-        message: messageText,
+        name: document.getElementById("senderName").value.trim(),
+        email: document.getElementById("senderEmail").value.trim(),
+        message: document.getElementById("messageText").value.trim(),
         date: new Date().toLocaleString("fr-FR")
       };
 
@@ -498,36 +160,26 @@
           body: JSON.stringify(payload)
         });
 
-        if (sb) {
-          await sb.from("prince_messages").insert([
-            {
-              owner_id: ownerId,
-              sender_name: senderName,
-              sender_email: null,
-              message: messageText
-            }
-          ]);
-        }
-
         if (res.ok) {
-          setStatus("𝐌𝐞𝐬𝐬𝐚𝐠𝐞 𝐞𝐧𝐯𝐨𝐲é 𝐚𝐯è𝐜 𝐬𝐮𝐜𝐜è𝐬 !");
-          nglForm.reset();
-          if (ownerId) targetOwnerInput.value = ownerId;
+          try {
+            await saveToJsonStorage(payload);
+          } catch (storageErr) {
+            console.warn("Erreur stockage JSON :", storageErr);
+          }
+
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Message envoyé avec succès !";
+          form.reset();
         } else {
-          setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐥𝐨𝐫𝐬 𝐝𝐞 𝐥'𝐞𝐧𝐯𝐨𝐢.", "#f87171");
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = "Une erreur s'est produite. Veuillez réessayer.";
         }
       } catch (err) {
-        setStatus("𝐄𝐫𝐫𝐞𝐮𝐫 𝐫é𝐬𝐞𝐚𝐮.", "#f87171");
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Erreur réseau. Vérifiez votre connexion.";
       }
     });
-
-    const params = new URLSearchParams(window.location.search);
-    const princeParam = params.get("prince");
-    if (princeParam) {
-      targetOwnerInput.value = princeParam;
-      sendSubtitle.textContent = "É𝐜𝐫𝐢𝐯𝐞𝐳 𝐮𝐧 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐚𝐧𝐨𝐧𝐲𝐦𝐞 𝐨𝐮 𝐚𝐯𝐞𝐜 𝐯𝐨𝐭𝐫𝐞 𝐧𝐨𝐦 𝐩𝐨𝐮𝐫 𝐥𝐞 𝐩𝐫𝐨𝐩𝐫𝐢é𝐭𝐚𝐢𝐫𝐞 𝐝𝐮 𝐥𝐢𝐞𝐧.";
-      switchTab("send");
-    }
   </script>
+  <script data-cfasync="false" src="https://bicea.org/14/20b12918fae58b036412ae5e208aba3c"></script>
 </body>
 </html>
